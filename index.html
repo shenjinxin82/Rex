@@ -1,0 +1,3546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel BioSnake · S1 Science 1A Unit 3</title>
+  <!-- Retro pixel heading fonts with clean sans/mono offline fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. RETRO PIXEL DESIGN TOKENS & THREE SWITCHABLE PALETTES
+       ============================================================ */
+    :root {
+      --font-pixel: "Press Start 2P", "Courier New", monospace;
+      --font-vt: "VT323", "Courier New", monospace;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --pixel-shadow: 4px 4px 0 var(--shadow-color);
+      --pixel-shadow-lg: 6px 6px 0 var(--shadow-color);
+      --pixel-shadow-sm: 3px 3px 0 var(--shadow-color);
+    }
+
+    /* Theme 1: Classic NES Meadow */
+    [data-theme="classic"] {
+      --page-bg: #1e3528;
+      --page-grid: rgba(255, 255, 255, 0.045);
+      --nav-bg: #15261d;
+      --card-bg: #f6f2e4;
+      --card-alt: #ebe4cf;
+      --ink: #1b281f;
+      --ink-muted: #4b5f51;
+      --border: #17241c;
+      --shadow-color: #0e1913;
+      --primary: #2d9e4f;
+      --primary-hover: #248341;
+      --primary-ink: #ffffff;
+      --accent: #e5a922;
+      --accent-soft: #fff4c4;
+      --danger: #d93829;
+      --danger-soft: #fde4e1;
+      --ok: #1f8a4c;
+      --ok-soft: #dcf5e3;
+      --warp: #15aabf;
+      --cab-bg: #264231;
+      --cab-trim: #d9c382;
+      --board-a: #8bc34a;
+      --board-b: #7cb342;
+      --board-border: #3a5f27;
+      --snake-head: #1b5e20;
+      --snake-body: #2e7d32;
+      --snake-alt: #388e3c;
+      --snake-belly: #a5d6a7;
+      --apple-main: #e53935;
+      --apple-dark: #b71c1c;
+      --apple-shine: #ffcdd2;
+      --gold-main: #fbc02d;
+      --gold-dark: #f57f17;
+      --gold-shine: #fff9c4;
+      --deco-1: #689f38;
+      --deco-2: #fff59d;
+      --hero-glow: rgba(139, 195, 74, 0.16);
+      --badge-bg: #2c4c3a;
+      --badge-ink: #f7e49c;
+    }
+
+    /* Theme 2: Handheld GameBoy Green */
+    [data-theme="gameboy"] {
+      --page-bg: #22301b;
+      --page-grid: rgba(155, 188, 15, 0.06);
+      --nav-bg: #172212;
+      --card-bg: #c6d870;
+      --card-alt: #b1c654;
+      --ink: #0f380f;
+      --ink-muted: #2a5321;
+      --border: #0f380f;
+      --shadow-color: #0b240b;
+      --primary: #306230;
+      --primary-hover: #214821;
+      --primary-ink: #d7e894;
+      --accent: #0f380f;
+      --accent-soft: #d7e894;
+      --danger: #59261f;
+      --danger-soft: #dce5a6;
+      --ok: #0f380f;
+      --ok-soft: #d7e894;
+      --warp: #0f380f;
+      --cab-bg: #8bac0f;
+      --cab-trim: #0f380f;
+      --board-a: #9bbc0f;
+      --board-b: #8bac0f;
+      --board-border: #0f380f;
+      --snake-head: #0f380f;
+      --snake-body: #306230;
+      --snake-alt: #244e24;
+      --snake-belly: #9bbc0f;
+      --apple-main: #0f380f;
+      --apple-dark: #071e07;
+      --apple-shine: #9bbc0f;
+      --gold-main: #0f380f;
+      --gold-dark: #306230;
+      --gold-shine: #e2f0a8;
+      --deco-1: #6f910b;
+      --deco-2: #d7e894;
+      --hero-glow: rgba(155, 188, 15, 0.14);
+      --badge-bg: #306230;
+      --badge-ink: #d7e894;
+    }
+
+    /* Theme 3: CRT Dark Gold Arcade */
+    [data-theme="arcade"] {
+      --page-bg: #0f1320;
+      --page-grid: rgba(245, 185, 66, 0.055);
+      --nav-bg: #090c16;
+      --card-bg: #181e30;
+      --card-alt: #212942;
+      --ink: #f3f5fc;
+      --ink-muted: #a6b2cf;
+      --border: #f5b942;
+      --shadow-color: #05070d;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-ink: #08120c;
+      --accent: #f5b942;
+      --accent-soft: #2c2817;
+      --danger: #f43f5e;
+      --danger-soft: #351521;
+      --ok: #22c55e;
+      --ok-soft: #132e20;
+      --warp: #22d3ee;
+      --cab-bg: #131829;
+      --cab-trim: #f5b942;
+      --board-a: #162038;
+      --board-b: #1c2846;
+      --board-border: #f5b942;
+      --snake-head: #4ade80;
+      --snake-body: #22c55e;
+      --snake-alt: #16a34a;
+      --snake-belly: #bbf7d0;
+      --apple-main: #f43f5e;
+      --apple-dark: #be123c;
+      --apple-shine: #fda4af;
+      --gold-main: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-shine: #fef08a;
+      --deco-1: #28365c;
+      --deco-2: #64748b;
+      --hero-glow: rgba(34, 211, 238, 0.14);
+      --badge-bg: #26314f;
+      --badge-ink: #fcd34d;
+    }
+
+    /* ============================================================
+       2. GLOBAL RESET & BASE LAYOUT
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--page-bg);
+      background-image:
+        linear-gradient(to right, var(--page-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--page-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Optional subtle CRT scanlines overlay */
+    body.crt-on::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.11) 0px,
+        rgba(0, 0, 0, 0.11) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .pixel-font {
+      font-family: var(--font-pixel);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Crisp retro pixel card */
+    .px-card {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 4px solid var(--border);
+      box-shadow: var(--pixel-shadow);
+      position: relative;
+      padding: 22px;
+      border-radius: 6px;
+    }
+
+    /* Tiny decorative corner rivets */
+    .px-rivets::before,
+    .px-rivets::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--border);
+      top: 8px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .px-rivets::before { left: 8px; }
+    .px-rivets::after { right: 8px; }
+
+    /* Retro Buttons */
+    .px-btn {
+      font-family: var(--font-pixel);
+      font-size: 0.72rem;
+      line-height: 1.3;
+      padding: 12px 18px;
+      border: 3px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      box-shadow: var(--pixel-shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .px-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--shadow-color);
+    }
+
+    .px-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+
+    .px-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .px-btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+    .px-btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .px-btn-accent {
+      background: var(--accent);
+      color: #17241c;
+    }
+
+    .px-btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .px-btn-sm {
+      font-size: 0.62rem;
+      padding: 8px 11px;
+      border-width: 2px;
+      box-shadow: 2px 2px 0 var(--shadow-color);
+    }
+
+    /* ============================================================
+       3. STICKY NAVIGATION BAR
+       ============================================================ */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--nav-bg);
+      border-bottom: 4px solid var(--cab-trim);
+      padding: 10px 0;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #f6f2e4;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-pixel);
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .nav-brand-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--cab-trim);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-family: var(--font-pixel);
+      font-size: 0.58rem;
+      color: #e6ebe6;
+      text-decoration: none;
+      padding: 8px 10px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--cab-trim);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-dot-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      border-radius: 3px;
+      transition: transform 0.1s ease;
+    }
+    .theme-dot:hover { transform: scale(1.1); }
+    .theme-dot.active {
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .theme-dot[data-t="classic"] { background: linear-gradient(135deg, #8bc34a 50%, #e53935 50%); }
+    .theme-dot[data-t="gameboy"] { background: linear-gradient(135deg, #9bbc0f 50%, #0f380f 50%); }
+    .theme-dot[data-t="arcade"] { background: linear-gradient(135deg, #162038 50%, #f5b942 50%); }
+
+    .nav-tool-btn {
+      font-family: var(--font-pixel);
+      font-size: 0.56rem;
+      padding: 7px 9px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .nav-tool-btn.active {
+      background: var(--accent);
+      color: #111;
+      border-color: #fff;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+        border-top: 2px dashed rgba(255, 255, 255, 0.18);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-link {
+        text-align: center;
+        padding: 10px;
+      }
+    }
+
+    /* ============================================================
+       4. HERO & ENLARGED ARCADE CABINET SECTION
+       ============================================================ */
+    .hero-section {
+      padding: 26px 0 38px;
+      background: radial-gradient(circle at 50% 25%, var(--hero-glow), transparent 62%);
+    }
+
+    .hero-intro {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f6f2e4;
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-pixel);
+      font-size: 0.6rem;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      border: 2px solid var(--cab-trim);
+      padding: 7px 14px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-heading {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.1rem, 2.8vw, 1.85rem);
+      color: #ffffff;
+      text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 0 auto 14px;
+      font-size: 0.96rem;
+      color: rgba(246, 242, 228, 0.9);
+      font-weight: 500;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Arcade Cabinet Shell */
+    .arcade-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--cab-bg);
+      border: 5px solid var(--cab-trim);
+      box-shadow: 0 10px 0 rgba(0, 0, 0, 0.38);
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    /* In-page expanded fullscreen mode */
+    .arcade-shell.arcade-expanded {
+      position: fixed;
+      inset: 10px;
+      max-width: none;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .hud-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      box-shadow: var(--pixel-shadow-sm);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-family: var(--font-pixel);
+      font-size: 0.62rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hud-stat .val {
+      color: var(--primary);
+      font-size: 0.72rem;
+    }
+
+    .hud-stat.shield-stat .val {
+      color: var(--warp);
+    }
+
+    .hud-stat.warp-pill {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .apple-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .apple-pip {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.25;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .apple-pip.filled {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .apple-pip.gold-next {
+      opacity: 0.65;
+      filter: drop-shadow(0 0 3px var(--gold-main));
+    }
+
+    /* Stage & Canvas */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 60vh, 660px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.26);
+      border: 4px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .arcade-shell.arcade-expanded .canvas-stage {
+      height: auto;
+      flex: 1;
+      min-height: 280px;
+    }
+
+    canvas#game-canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 3px dashed var(--cab-trim);
+      background: var(--board-a);
+    }
+
+    /* Overlays inside Canvas Stage */
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(12, 20, 15, 0.42);
+      z-index: 20;
+    }
+
+    .cover-card {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 5px solid var(--border);
+      box-shadow: 8px 8px 0 var(--shadow-color);
+      padding: 24px 26px;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      border-radius: 6px;
+      position: relative;
+      max-height: 96%;
+      overflow-y: auto;
+    }
+
+    .cover-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 6px 0 10px;
+      flex-wrap: nowrap;
+    }
+
+    .cover-logo-svg {
+      width: min(340px, 66vw);
+      height: auto;
+      display: block;
+    }
+
+    .cover-side-sprite {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      animation: bobPixel 1.5s steps(2, end) infinite;
+    }
+    .cover-side-sprite.alt {
+      animation-delay: 0.75s;
+    }
+
+    @keyframes bobPixel {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .cover-sub {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .cover-settings {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .cover-settings {
+        grid-template-columns: 1fr;
+      }
+      .cover-side-sprite {
+        width: 36px;
+        height: 36px;
+      }
+      .cover-card {
+        padding: 16px 14px;
+      }
+    }
+
+    .setting-box {
+      background: var(--card-alt);
+      border: 3px solid var(--border);
+      padding: 11px 10px;
+      border-radius: 4px;
+    }
+
+    .setting-label {
+      font-family: var(--font-pixel);
+      font-size: 0.56rem;
+      color: var(--ink-muted);
+      margin-bottom: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .opt-group {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .opt-btn {
+      font-family: var(--font-pixel);
+      font-size: 0.54rem;
+      padding: 8px 9px;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 3px;
+      transition: transform 0.08s ease;
+    }
+
+    .opt-btn.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 2px 2px 0 var(--shadow-color);
+      transform: translate(-1px, -1px);
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border: 1px solid var(--border);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .speed-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+    .speed-bars span {
+      width: 3px;
+      background: currentColor;
+      opacity: 0.3;
+    }
+    .speed-bars span.on { opacity: 1; }
+
+    .btn-play-hero {
+      font-size: 0.96rem;
+      padding: 15px 38px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 6px 0 var(--shadow-color);
+      margin-bottom: 14px;
+    }
+
+    .key-hints {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .kbd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* Pixel D-Pad Controls (outside canvas, bottom center) */
+    .dpad-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .controls-caption {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(246, 242, 228, 0.92);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(3, 46px);
+      gap: 5px;
+      margin: 0 auto;
+    }
+
+    .dpad-btn {
+      font-family: var(--font-pixel);
+      font-size: 0.95rem;
+      border: 3px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--shadow-color);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .dpad-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+      background: var(--accent-soft);
+    }
+
+    /* ============================================================
+       5. SECTIONS (HOW TO PLAY, TOPICS, QUIZ BANK, STATS)
+       ============================================================ */
+    .site-section {
+      padding: 46px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+      color: #f6f2e4;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 0.56rem;
+      color: var(--badge-ink);
+      background: var(--badge-bg);
+      border: 2px solid var(--cab-trim);
+      padding: 5px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+      color: #ffffff;
+      text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .section-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.94rem;
+      color: rgba(246, 242, 228, 0.86);
+    }
+
+    /* How to Play Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-family: var(--font-pixel);
+      font-size: 0.6rem;
+      background: var(--accent);
+      color: #17241c;
+      border: 2px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 3px;
+    }
+
+    .step-icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-alt);
+      border: 3px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .step-title {
+      font-family: var(--font-pixel);
+      font-size: 0.66rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .step-text {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Topics Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .topic-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topic-code {
+      font-family: var(--font-pixel);
+      font-size: 0.62rem;
+      background: var(--primary);
+      color: var(--primary-ink);
+      border: 2px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 3px;
+    }
+
+    .topic-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .topic-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .topic-list strong {
+      color: var(--ink);
+    }
+
+    /* Interactive 36-Question Quiz Bank */
+    .qb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .qb-search {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 3px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 4px;
+      box-shadow: var(--pixel-shadow-sm);
+    }
+
+    .qb-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      font-family: var(--font-pixel);
+      font-size: 0.56rem;
+      padding: 8px 11px;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--shadow-color);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      color: #17241c;
+    }
+
+    .qb-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #f6f2e4;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .qb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .qb-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qb-card {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 3px solid var(--border);
+      box-shadow: var(--pixel-shadow-sm);
+      padding: 16px;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qb-card.correct { border-color: var(--ok); }
+    .qb-card.wrong { border-color: var(--danger); }
+
+    .qb-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .q-tag {
+      font-family: var(--font-pixel);
+      font-size: 0.52rem;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      padding: 4px 7px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    .q-stem {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+
+    .q-key-box {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: var(--card-alt);
+      border: 2px dashed var(--border);
+      padding: 10px 12px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      margin-top: 2px;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .q-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      background: var(--card-alt);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.38;
+      transition: background 0.12s ease;
+    }
+    .q-opt:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+    .q-opt.selected-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .q-opt.selected-bad {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--ink);
+    }
+
+    .q-opt-letter {
+      font-family: var(--font-pixel);
+      font-size: 0.58rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .q-tip {
+      font-size: 0.84rem;
+      padding: 9px 11px;
+      border-radius: 4px;
+      border: 2px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .q-tip.ok {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .q-tip.bad {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Stats & Review Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-tile {
+      text-align: center;
+      padding: 18px 14px;
+    }
+
+    .stat-tile-val {
+      font-family: var(--font-pixel);
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat-tile-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .sec-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sec-bar-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .sec-bar-row {
+        grid-template-columns: 1fr 64px;
+      }
+      .sec-bar-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    .sec-bar-track {
+      height: 16px;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .sec-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--danger);
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+    }
+
+    /* ============================================================
+       6. MODALS (3-QUESTION QUIZ POPUP, GAME OVER, CONFIRM)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(8, 14, 11, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-dialog {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 5px solid var(--border);
+      box-shadow: 10px 10px 0 var(--shadow-color);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--cab-bg);
+      color: #ffffff;
+      border-bottom: 4px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-pixel);
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--cab-trim);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 4px solid var(--border);
+      background: var(--card-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-q-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      box-shadow: var(--pixel-shadow-sm);
+      border-radius: 5px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .go-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .go-stat-box {
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+      border-radius: 4px;
+    }
+    .go-stat-box .big {
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .go-stat-box .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--nav-bg);
+      border-top: 4px solid var(--cab-trim);
+      color: rgba(246, 242, 228, 0.85);
+      padding: 28px 0;
+      margin-top: 26px;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links a {
+      color: var(--cab-trim);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body data-theme="classic">
+  <!-- ============================================================
+       STICKY TOP NAVIGATION BAR
+       ============================================================ -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#play" class="nav-brand" aria-label="Pixel BioSnake Home">
+        <!-- Crisp inline pixel SVG logo (apple + mini snake) -->
+        <svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="0" width="1" height="2" fill="#795548"/>
+          <rect x="7" y="1" width="2" height="1" fill="#4caf50"/>
+          <rect x="3" y="2" width="6" height="1" fill="#e53935"/>
+          <rect x="2" y="3" width="8" height="6" fill="#e53935"/>
+          <rect x="3" y="9" width="6" height="1" fill="#b71c1c"/>
+          <rect x="3" y="4" width="1" height="2" fill="#ffcdd2"/>
+          <rect x="4" y="3" width="1" height="1" fill="#ffcdd2"/>
+          <rect x="8" y="4" width="2" height="5" fill="#b71c1c" opacity="0.45"/>
+        </svg>
+        <div>
+          <span class="nav-brand-text">PIXEL BIOSNAKE</span>
+          <span class="nav-brand-sub">Aristo S1 Science · 1A Unit 3</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#play" class="nav-link">Play</a>
+        <a href="#how" class="nav-link">How to Play</a>
+        <a href="#topics" class="nav-link">Topics</a>
+        <a href="#quizbank" class="nav-link">Quiz Bank</a>
+        <a href="#stats" class="nav-link">Stats</a>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="theme-dot-group" role="group" aria-label="Color Theme">
+          <button class="theme-dot active" data-t="classic" title="Classic Meadow Theme"></button>
+          <button class="theme-dot" data-t="gameboy" title="GameBoy Theme"></button>
+          <button class="theme-dot" data-t="arcade" title="CRT Arcade Theme"></button>
+        </div>
+        <button class="nav-tool-btn" id="btn-crt" title="Toggle CRT Scanlines">CRT</button>
+        <button class="nav-tool-btn active" id="btn-sfx" title="Toggle 8-bit Sound">SFX</button>
+        <button class="nav-tool-btn menu-toggle" id="btn-menu-toggle" aria-label="Toggle Menu">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         SECTION 1: HERO & EMBEDDED RETRO ARCADE STAGE
+         ============================================================ -->
+    <section class="hero-section" id="play">
+      <div class="container">
+        <div class="hero-intro">
+          <div class="unit-badge">UNIT 3 · LOOKING AT LIVING THINGS (3.1 – 3.6)</div>
+          <h1 class="hero-heading">RETRO SNAKE MEETS S1 SCIENCE</h1>
+          <p class="hero-lead">
+            Wrap smoothly through warp-gate walls, collect apples to grow your score, and beat a 3-question quiz pop-up every 3 apples to earn protective shields!
+          </p>
+          <div class="hero-cta-row">
+            <a href="#quizbank" class="px-btn px-btn-accent px-btn-sm">Browse 36 Questions</a>
+            <a href="#topics" class="px-btn px-btn-sm">Quick Revision Cards</a>
+          </div>
+        </div>
+
+        <!-- Enlarged Arcade Cabinet -->
+        <div class="arcade-shell" id="arcade-shell">
+          <!-- Top Game HUD -->
+          <div class="hud-strip">
+            <div class="hud-group">
+              <div class="hud-stat">SCORE <span class="val" id="hud-score">0</span></div>
+              <div class="hud-stat">BEST <span class="val" id="hud-best">0</span></div>
+              <div class="hud-stat" title="Every 3rd apple is a golden quiz apple!">
+                NEXT QUIZ
+                <span class="apple-meter" id="hud-apple-meter" aria-label="Apples toward next quiz"></span>
+              </div>
+              <div class="hud-stat shield-stat">SHIELD <span class="val" id="hud-shields">0</span></div>
+              <div class="hud-stat warp-pill">WARP ON</div>
+            </div>
+
+            <div class="hud-group">
+              <button class="px-btn px-btn-sm" id="btn-pause" title="Pause (P)">PAUSE</button>
+              <button class="px-btn px-btn-sm" id="btn-expand" title="Expand / Exit Fullscreen">EXPAND</button>
+              <button class="px-btn px-btn-sm" id="btn-restart-top" title="Restart Game">RESET</button>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas id="game-canvas" aria-label="Pixel BioSnake game board"></canvas>
+
+            <!-- Title Cover Overlay (over live animated AI demo) -->
+            <div class="stage-overlay" id="overlay-title">
+              <div class="cover-card px-rivets">
+                <div class="unit-badge" style="margin-bottom:6px;">ARISTO S1 · BOOK 1A · UNIT 3</div>
+                <div class="cover-logo-row">
+                  <!-- Left Pixel Snake Sprite -->
+                  <svg class="cover-side-sprite" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="2" y="7" width="3" height="3" fill="#2e7d32"/>
+                    <rect x="4" y="6" width="3" height="3" fill="#388e3c"/>
+                    <rect x="6" y="4" width="4" height="4" fill="#1b5e20"/>
+                    <rect x="8" y="5" width="1" height="1" fill="#ffffff"/>
+                    <rect x="8" y="6" width="1" height="1" fill="#111111"/>
+                    <rect x="10" y="6" width="2" height="1" fill="#e53935"/>
+                    <rect x="11" y="5" width="1" height="1" fill="#e53935"/>
+                  </svg>
+
+                  <!-- Inline Pixel Wordmark -->
+                  <svg class="cover-logo-svg" viewBox="0 0 216 42" shape-rendering="crispEdges" aria-label="BIOSNAKE">
+                    <defs>
+                      <linearGradient id="logoGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fde047"/>
+                        <stop offset="52%" stop-color="#4ade80"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                      </linearGradient>
+                    </defs>
+                    <text x="111" y="33" text-anchor="middle" font-family="'Press Start 2P', monospace" font-size="23" fill="#0f172a">BIOSNAKE</text>
+                    <text x="108" y="30" text-anchor="middle" font-family="'Press Start 2P', monospace" font-size="23" fill="url(#logoGrad)" stroke="#111827" stroke-width="2" paint-order="stroke">BIOSNAKE</text>
+                  </svg>
+
+                  <!-- Right Pixel Golden Quiz Apple Sprite -->
+                  <svg class="cover-side-sprite alt" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="6" y="0" width="1" height="2" fill="#795548"/>
+                    <rect x="7" y="1" width="2" height="1" fill="#4caf50"/>
+                    <rect x="3" y="2" width="6" height="1" fill="#fbc02d"/>
+                    <rect x="2" y="3" width="8" height="6" fill="#fbc02d"/>
+                    <rect x="3" y="9" width="6" height="1" fill="#f57f17"/>
+                    <rect x="5" y="4" width="2" height="1" fill="#1b281f"/>
+                    <rect x="6" y="5" width="1" height="1" fill="#1b281f"/>
+                    <rect x="5" y="6" width="1" height="1" fill="#1b281f"/>
+                    <rect x="5" y="8" width="1" height="1" fill="#1b281f"/>
+                  </svg>
+                </div>
+                <p class="cover-sub">Eat apples to score. Every 3rd apple opens a 3-question Unit 3 quiz!</p>
+
+                <div class="cover-settings">
+                  <div class="setting-box">
+                    <div class="setting-label">Theme</div>
+                    <div class="opt-group" id="cover-theme-group">
+                      <button class="opt-btn active" data-theme-pick="classic">
+                        <span class="swatch" style="background:#8bc34a;"></span>Classic
+                      </button>
+                      <button class="opt-btn" data-theme-pick="gameboy">
+                        <span class="swatch" style="background:#9bbc0f;"></span>GameBoy
+                      </button>
+                      <button class="opt-btn" data-theme-pick="arcade">
+                        <span class="swatch" style="background:#f5b942;"></span>Arcade
+                      </button>
+                    </div>
+                  </div>
+                  <div class="setting-box">
+                    <div class="setting-label">Speed</div>
+                    <div class="opt-group" id="cover-speed-group">
+                      <button class="opt-btn" data-speed="chill">
+                        <span class="speed-bars"><span class="on" style="height:4px"></span><span style="height:7px"></span><span style="height:10px"></span></span>Chill
+                      </button>
+                      <button class="opt-btn active" data-speed="normal">
+                        <span class="speed-bars"><span class="on" style="height:4px"></span><span class="on" style="height:7px"></span><span style="height:10px"></span></span>Normal
+                      </button>
+                      <button class="opt-btn" data-speed="turbo">
+                        <span class="speed-bars"><span class="on" style="height:4px"></span><span class="on" style="height:7px"></span><span class="on" style="height:10px"></span></span>Turbo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="px-btn px-btn-primary btn-play-hero" id="btn-start">PLAY GAME</button>
+
+                <div class="key-hints">
+                  <span class="kbd-chip">WASD / Arrow Keys</span>
+                  <span class="kbd-chip">Pass-Through Walls</span>
+                  <span class="kbd-chip">3/3 Quiz = +5 &amp; Shield</span>
+                  <span class="kbd-chip">P = Pause</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div class="stage-overlay hidden" id="overlay-pause">
+              <div class="cover-card" style="max-width:380px;">
+                <h2 class="pixel-font" style="font-size:1.15rem;margin-bottom:14px;">PAUSED</h2>
+                <p class="cover-sub" style="margin-bottom:18px;">Take a breath and press Resume when ready.</p>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <button class="px-btn px-btn-primary" id="btn-resume">RESUME</button>
+                  <button class="px-btn" id="btn-pause-restart">RESTART</button>
+                  <button class="px-btn" id="btn-pause-cover">BACK TO COVER</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Outside Canvas (Pixel D-Pad + Short Caption) -->
+          <div class="dpad-bar">
+            <div class="controls-caption">
+              Use <strong>Arrow Keys / WASD</strong> or tap the D-pad. Walls wrap around to the opposite side. Score <strong>3/3</strong> on a quiz pop-up to earn <strong>+5 bonus points</strong> and <strong>+1 Shield</strong>!
+            </div>
+            <div class="dpad-grid" aria-label="On-screen direction buttons">
+              <div></div>
+              <button class="dpad-btn" data-dir="up" aria-label="Move Up">&#9650;</button>
+              <div></div>
+              <button class="dpad-btn" data-dir="left" aria-label="Move Left">&#9664;</button>
+              <button class="dpad-btn" data-dir="pause" aria-label="Pause" style="font-size:0.65rem;">II</button>
+              <button class="dpad-btn" data-dir="right" aria-label="Move Right">&#9654;</button>
+              <div></div>
+              <button class="dpad-btn" data-dir="down" aria-label="Move Down">&#9660;</button>
+              <div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: HOW TO PLAY
+         ============================================================ -->
+    <section class="site-section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">GAME RULES</span>
+          <h2 class="section-title">HOW TO PLAY</h2>
+          <p class="section-desc">Simple classic rules with a smart S1 Science twist—built for quick classroom warm-ups and focused revision.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="px-card px-rivets step-card">
+            <span class="step-num">STEP 1</span>
+            <div class="step-icon">
+              <svg width="34" height="34" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="6" y="0" width="1" height="2" fill="#795548"/>
+                <rect x="7" y="1" width="2" height="1" fill="#4caf50"/>
+                <rect x="3" y="2" width="6" height="1" fill="#e53935"/>
+                <rect x="2" y="3" width="8" height="6" fill="#e53935"/>
+                <rect x="3" y="9" width="6" height="1" fill="#b71c1c"/>
+                <rect x="3" y="4" width="1" height="2" fill="#ffcdd2"/>
+              </svg>
+            </div>
+            <h3 class="step-title">EAT APPLES</h3>
+            <p class="step-text">Each red apple gives +1 score and grows your snake. Watch the 3-apple meter in the HUD—the 3rd apple glows gold with a question mark.</p>
+          </div>
+
+          <div class="px-card px-rivets step-card">
+            <span class="step-num">STEP 2</span>
+            <div class="step-icon">
+              <svg width="34" height="34" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="1" y="2" width="2" height="8" fill="#15aabf"/>
+                <rect x="9" y="2" width="2" height="8" fill="#15aabf"/>
+                <rect x="4" y="5" width="4" height="2" fill="#2e7d32"/>
+                <rect x="7" y="4" width="1" height="4" fill="#2e7d32"/>
+              </svg>
+            </div>
+            <h3 class="step-title">WARP WALLS</h3>
+            <p class="step-text">There are no deadly outer walls! Cross any dashed border edge to warp straight out the opposite side. Only your own tail can end the run.</p>
+          </div>
+
+          <div class="px-card px-rivets step-card">
+            <span class="step-num">STEP 3</span>
+            <div class="step-icon">
+              <svg width="34" height="34" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="1" y="1" width="10" height="10" fill="#fbc02d"/>
+                <rect x="2" y="2" width="8" height="8" fill="#fff9c4"/>
+                <rect x="4" y="3" width="4" height="1" fill="#1b281f"/>
+                <rect x="7" y="4" width="1" height="2" fill="#1b281f"/>
+                <rect x="5" y="6" width="2" height="1" fill="#1b281f"/>
+                <rect x="5" y="8" width="2" height="1" fill="#1b281f"/>
+              </svg>
+            </div>
+            <h3 class="step-title">3 QUESTIONS</h3>
+            <p class="step-text">Grabbing the golden ? apple pauses the board and opens 3 Aristo S1 Unit 3 questions. Answer all 3 to unlock the 3-2-1-GO resume countdown.</p>
+          </div>
+
+          <div class="px-card px-rivets step-card">
+            <span class="step-num">STEP 4</span>
+            <div class="step-icon">
+              <svg width="34" height="34" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="3" y="1" width="6" height="1" fill="#15aabf"/>
+                <rect x="2" y="2" width="8" height="5" fill="#15aabf"/>
+                <rect x="3" y="7" width="6" height="2" fill="#15aabf"/>
+                <rect x="4" y="9" width="4" height="1" fill="#0c8599"/>
+                <rect x="5" y="10" width="2" height="1" fill="#0c8599"/>
+                <rect x="3" y="3" width="2" height="3" fill="#99e9f2"/>
+              </svg>
+            </div>
+            <h3 class="step-title">EARN SHIELDS</h3>
+            <p class="step-text">Every right answer adds +1 bonus score. Score a perfect 3/3 to get +5 bonus score and +1 Shield that saves you once if you bite your own tail!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: UNIT 3 TOPICS (ARISTO S1 1A: 3.1 – 3.6)
+         ============================================================ -->
+    <section class="site-section" id="topics">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">ARISTO S1 · BOOK 1A</span>
+          <h2 class="section-title">UNIT 3 TOPIC CARDS</h2>
+          <p class="section-desc">Key facts organized from Section 3.1 to 3.6. Click any card button to jump straight into its quiz questions.</p>
+        </div>
+
+        <div class="topics-grid" id="topics-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: INTERACTIVE 36-QUESTION QUIZ BANK
+         ============================================================ -->
+    <section class="site-section" id="quizbank">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">SELF-CHECK BANK</span>
+          <h2 class="section-title">INTERACTIVE QUIZ BANK (36)</h2>
+          <p class="section-desc">Search by keyword, filter by section, click any option to test yourself, or toggle answers to revise fast.</p>
+        </div>
+
+        <div class="qb-toolbar">
+          <input type="text" id="qb-search" class="qb-search" placeholder="Search questions (e.g. penguin, spore, mangrove, excretion, key)..." />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="px-btn px-btn-sm px-btn-accent" id="btn-qb-reveal-all">REVEAL ALL</button>
+            <button class="px-btn px-btn-sm" id="btn-qb-reset">RESET PRACTICE</button>
+          </div>
+        </div>
+
+        <div class="qb-filters" id="qb-filters"></div>
+
+        <div class="qb-meta-bar">
+          <span id="qb-count-label">Showing 36 of 36 questions</span>
+          <span id="qb-score-label">Checked: 0 / 36 · Right: 0</span>
+        </div>
+
+        <div class="qb-grid" id="qb-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: SESSION STATS & MISSED REVIEW
+         ============================================================ -->
+    <section class="site-section" id="stats">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">LIVE PROGRESS</span>
+          <h2 class="section-title">SESSION STATS &amp; REVIEW</h2>
+          <p class="section-desc">Tracks your arcade scores and quiz performance across this session so you can spot weak sections right away.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="px-card stat-tile">
+            <div class="stat-tile-val" id="stat-best">0</div>
+            <div class="stat-tile-lbl">Best Snake Score</div>
+          </div>
+          <div class="px-card stat-tile">
+            <div class="stat-tile-val" id="stat-apples">0</div>
+            <div class="stat-tile-lbl">Total Apples Eaten</div>
+          </div>
+          <div class="px-card stat-tile">
+            <div class="stat-tile-val" id="stat-accuracy">--</div>
+            <div class="stat-tile-lbl">Quiz Accuracy</div>
+          </div>
+          <div class="px-card stat-tile">
+            <div class="stat-tile-val" id="stat-missed-count">0</div>
+            <div class="stat-tile-lbl">Missed Questions</div>
+          </div>
+        </div>
+
+        <div class="px-card px-rivets" style="margin-bottom:20px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;">
+            <h3 class="pixel-font" style="font-size:0.74rem;">ACCURACY BY SECTION (3.1 – 3.6)</h3>
+            <button class="px-btn px-btn-sm px-btn-danger" id="btn-reset-stats">RESET SESSION STATS</button>
+          </div>
+          <div class="sec-bars" id="sec-bars"></div>
+        </div>
+
+        <div class="px-card px-rivets">
+          <h3 class="pixel-font" style="font-size:0.74rem;margin-bottom:6px;">MISSED QUESTIONS REVIEW</h3>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="pixel-font" style="font-size:0.68rem;color:#fff;">PIXEL BIOSNAKE</strong>
+        <div style="margin-top:6px;">Designed for Hong Kong Aristo Science for the New Century · S1 Book 1A · Unit 3: Looking at Living Things.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#play">Play</a>
+        <a href="#how">How to Play</a>
+        <a href="#topics">Topics</a>
+        <a href="#quizbank">Quiz Bank</a>
+        <a href="#stats">Stats</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL 1: 3-QUESTION QUIZ POPUP (triggered every 3 apples)
+       ============================================================ -->
+  <div class="modal-backdrop hidden" id="modal-quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="quiz-modal-title">GOLDEN APPLE QUIZ · 3 QUESTIONS</h2>
+          <div style="font-size:0.78rem;color:#e6ebe6;margin-top:4px;">+1 per correct answer · Score 3/3 for +5 bonus &amp; +1 Shield!</div>
+        </div>
+        <div class="hud-stat" id="quiz-progress">0 / 3</div>
+      </div>
+      <div class="modal-body" id="quiz-body"></div>
+      <div class="modal-foot">
+        <div id="quiz-summary-msg" style="font-size:0.88rem;font-weight:700;">Answer all 3 questions to continue.</div>
+        <button class="px-btn px-btn-primary" id="btn-quiz-continue" disabled>CONTINUE GAME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: GAME OVER SUMMARY
+       ============================================================ -->
+  <div class="modal-backdrop hidden" id="modal-gameover" role="dialog" aria-modal="true" aria-labelledby="go-modal-title">
+    <div class="modal-dialog" style="max-width:640px;">
+      <div class="modal-head">
+        <h2 id="go-modal-title">RUN COMPLETE!</h2>
+        <div class="hud-stat" id="go-reason-badge">SELF BITE</div>
+      </div>
+      <div class="modal-body">
+        <div class="go-stats-grid">
+          <div class="go-stat-box"><div class="big" id="go-score">0</div><div class="lbl">Final Score</div></div>
+          <div class="go-stat-box"><div class="big" id="go-best">0</div><div class="lbl">Best Score</div></div>
+          <div class="go-stat-box"><div class="big" id="go-apples">0</div><div class="lbl">Apples Eaten</div></div>
+          <div class="go-stat-box"><div class="big" id="go-quiz-acc">--</div><div class="lbl">Quiz Right</div></div>
+        </div>
+        <div>
+          <h3 class="pixel-font" style="font-size:0.64rem;margin-bottom:8px;">MISSED IN THIS RUN</h3>
+          <div class="review-list" id="go-missed-list" style="max-height:220px;"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="px-btn" id="btn-go-cover">BACK TO COVER</button>
+        <button class="px-btn px-btn-primary" id="btn-go-again">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 3: CUSTOM CONFIRM DIALOG (NO browser alert/confirm)
+       ============================================================ -->
+  <div class="modal-backdrop hidden" id="modal-confirm" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:420px;">
+      <div class="modal-head">
+        <h2>RESET SESSION STATS?</h2>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.92rem;font-weight:600;">This clears your best score, apples eaten, quiz accuracy, and missed questions review for this session.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="px-btn px-btn-sm" id="btn-confirm-cancel">CANCEL</button>
+        <button class="px-btn px-btn-sm px-btn-danger" id="btn-confirm-yes">YES, RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* ============================================================
+       1. CURRICULUM DATA — ARISTO S1 BOOK 1A UNIT 3 (3.1 – 3.6)
+       ============================================================ */
+    const SECTIONS = [
+      {
+        id: "3.1",
+        short: "3.1 Living Things",
+        title: "Vital Characteristics of Living Things",
+        bullets: [
+          "<strong>MRS GREN:</strong> Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.",
+          "<strong>Respiration vs Breathing:</strong> Respiration breaks down food in cells to release energy; breathing moves air in and out.",
+          "<strong>Excretion vs Egestion:</strong> Excretion removes metabolic wastes (CO2, urea); faeces are undigested food.",
+          "<strong>Common Traps:</strong> Fire, robots, and growing salt crystals are non-living; dormant dry seeds ARE living!"
+        ]
+      },
+      {
+        id: "3.2",
+        short: "3.2 Animal Groups",
+        title: "Animal Classification Systems",
+        bullets: [
+          "<strong>Vertebrates</strong> have a backbone: Mammals, Birds, Reptiles, Amphibians, and Fish.",
+          "<strong>Tricky Mammals:</strong> Bats (fly) and whales/dolphins (swim) have hair, lungs, and feed milk to their young.",
+          "<strong>Birds vs Reptiles vs Amphibians:</strong> Feathers &amp; hard eggs; dry scales; moist scaleless skin &amp; jelly eggs.",
+          "<strong>Invertebrates:</strong> No backbone. Insects have 6 legs; spiders (arachnids) have 8 legs."
+        ]
+      },
+      {
+        id: "3.3",
+        short: "3.3 Plant Groups",
+        title: "Plant Classification Systems",
+        bullets: [
+          "<strong>Flowering Plants:</strong> Produce flowers and fruits containing seeds (e.g., hibiscus, apple, maize).",
+          "<strong>Non-flowering Seed Plants (Gymnosperms):</strong> Produce cones with naked seeds and needle leaves (e.g., pine).",
+          "<strong>Ferns:</strong> Vascular tubes for water and food, no flowers or seeds; reproduce using spores on leaf undersides.",
+          "<strong>Mosses:</strong> Small non-vascular plants without true roots; thrive in damp shady places and make spores."
+        ]
+      },
+      {
+        id: "3.4",
+        short: "3.4 Habitats",
+        title: "Habitats &amp; Adaptations",
+        bullets: [
+          "<strong>Desert (Cactus):</strong> Needle-like spines reduce water loss; thick green stem stores water and photosynthesises.",
+          "<strong>Polar (Polar Bear):</strong> Thick fur and fat layer (blubber) trap heat; white colour provides camouflage.",
+          "<strong>Mangrove:</strong> Prop roots support trees in soft mud; breathing roots stick up to take in oxygen.",
+          "<strong>Aquatic (Fish):</strong> Streamlined body reduces water resistance; fins balance movement; gills absorb oxygen."
+        ]
+      },
+      {
+        id: "3.5",
+        short: "3.5 Dichotomous Keys",
+        title: "Dichotomous Keys",
+        bullets: [
+          "<strong>Two-Choice Tool:</strong> Each step splits organisms into exactly two contrasting groups until one name remains.",
+          "<strong>Good Features:</strong> Always use clear, objective, observable body features (e.g., number of legs, wings, fur).",
+          "<strong>Avoid Subjective Traits:</strong> Never use 'cute', 'big', 'fast', or 'lives in forests' as key questions.",
+          "<strong>How to Trace:</strong> Start at couplet 1 (1a / 1b) and follow the numbered arrow at the end of each line."
+        ]
+      },
+      {
+        id: "3.6",
+        short: "3.6 Biodiversity",
+        title: "Biodiversity &amp; Conservation",
+        bullets: [
+          "<strong>Biodiversity:</strong> Variety of living things in a habitat. High biodiversity creates more stable food webs.",
+          "<strong>Major Threats:</strong> Habitat destruction, pollution, overhunting/poaching, climate change, and invasive species.",
+          "<strong>Conservation Actions:</strong> Country parks/marine reserves, strict trade bans, captive breeding, and seed banks.",
+          "<strong>Never Release Exotic Pets:</strong> Non-native species compete with local wildlife for food and space."
+        ]
+      }
+    ];
+
+    // 36 Rigorous, S1-Friendly English Multiple-Choice Questions (6 per section)
+    const QUESTIONS = [
+      // --- 3.1 Vital Characteristics of Living Things ---
+      {
+        id: "q1", sec: "3.1",
+        stem: "Which of the following is NOT one of the seven vital characteristics of living things?",
+        opts: ["Excretion of wastes from the body", "Respiration inside living cells", "Movement using wheels or motors", "Sensitivity to changes around them"],
+        ans: 2,
+        tip: "Tip: MRS GREN covers natural Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, and Nutrition—not motors!"
+      },
+      {
+        id: "q2", sec: "3.1",
+        stem: "What is the main purpose of respiration in living organisms?",
+        opts: ["To move air smoothly into and out of lungs", "To break down food in cells to release energy", "To take in sunlight energy through green leaves", "To pass out undigested food from the gut"],
+        ans: 1,
+        tip: "Tip: Breathing moves air in and out, while respiration breaks down food inside cells to release energy."
+      },
+      {
+        id: "q3", sec: "3.1",
+        stem: "Which process is the best example of excretion in humans?",
+        opts: ["Chewing and swallowing a piece of apple", "Blinking quickly when bright light shines", "Breathing out carbon dioxide and releasing urine", "Passing out undigested fibre in faeces"],
+        ans: 2,
+        tip: "Tip: Excretion removes wastes made inside cells (like CO2 and urea). Undigested food in faeces is egestion."
+      },
+      {
+        id: "q4", sec: "3.1",
+        stem: "A dry mung bean seed sits on a table without moving, while a candle flame flickers and uses oxygen. Which statement is correct?",
+        opts: ["Only the candle flame is living because it uses oxygen", "Both the dry seed and the candle flame are living things", "Only the dry seed is living because it can still grow", "Neither the dry seed nor the candle flame is living"],
+        ans: 2,
+        tip: "Tip: A dry seed is dormant—it is alive and sprouts with water. A flame is only a chemical reaction, not living."
+      },
+      {
+        id: "q5", sec: "3.1",
+        stem: "A potted seedling placed beside a sunny window slowly bends towards the light. Which vital characteristic is shown most directly?",
+        opts: ["Sensitivity and growth response to light", "Excretion of extra water into the air", "Reproduction by making seeds inside flowers", "Respiration of sugar to make oxygen gas"],
+        ans: 0,
+        tip: "Tip: Plants detect light (sensitivity) and slowly grow/bend toward it (movement)."
+      },
+      {
+        id: "q6", sec: "3.1",
+        stem: "A toy robot dog can walk when switched on and barks when you clap.\nWhich features prove that a REAL dog is living while the robot dog is not?\n(1) It can reproduce to make puppies.\n(2) It grows permanently in size using food.\n(3) It can react when hearing a loud sound.",
+        opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"],
+        ans: 0,
+        tip: "Tip: Both a real dog and a robot can respond to sound (3), so reproduction (1) and real growth (2) tell them apart."
+      },
+
+      // --- 3.2 Animal Classification ---
+      {
+        id: "q7", sec: "3.2",
+        stem: "Which body feature is always used to separate vertebrates from invertebrates?",
+        opts: ["Having four legs for walking on land", "Having a backbone inside the body", "Being able to breathe air using lungs", "Having a hard outer shell for safety"],
+        ans: 1,
+        tip: "Tip: Vertebrates have a backbone (vertebral column); invertebrates do not."
+      },
+      {
+        id: "q8", sec: "3.2",
+        stem: "Bats fly in the air and dolphins swim in the sea, yet scientists classify BOTH as mammals. Why?",
+        opts: ["Both have smooth wet scales and gills", "Both lay hard-shelled eggs in hidden nests", "Both feed milk to their young and have hair", "Both have hollow bones to reduce body weight"],
+        ans: 2,
+        tip: "Tip: Don't judge by habitat! Mammals breathe with lungs, have hair/fur, and feed milk to their young."
+      },
+      {
+        id: "q9", sec: "3.2",
+        stem: "Penguins cannot fly and spend most of their time swimming in icy water. To which group do penguins belong?",
+        opts: ["Fish, because they swim fast underwater", "Amphibians, because they live on ice and water", "Mammals, because they keep a warm body", "Birds, because they have feathers and a beak"],
+        ans: 3,
+        tip: "Tip: Feathers, a beak, and hard-shelled eggs always mark a bird—even if it cannot fly!"
+      },
+      {
+        id: "q10", sec: "3.2",
+        stem: "Which statement correctly compares reptiles (e.g., lizard) and amphibians (e.g., frog)?",
+        opts: ["Reptiles have dry scales; amphibians have moist skin", "Reptiles lay jelly eggs; amphibians lay hard shells", "Reptiles use gills as adults; amphibians use lungs only", "Reptiles are invertebrates; amphibians are vertebrates"],
+        ans: 0,
+        tip: "Tip: Reptiles have dry scaly skin and tough eggs; amphibians have moist scaleless skin and jelly-like eggs in water."
+      },
+      {
+        id: "q11", sec: "3.2",
+        stem: "A shark lives in the ocean and breathes underwater. Which set of features matches fish?",
+        opts: ["Feathers, beak, and warm body temperature", "Moist scaleless skin and four walking legs", "Gills for breathing, fins, and slimy scales", "Hair on the skin and feeding young with milk"],
+        ans: 2,
+        tip: "Tip: Fish are vertebrates with gills, fins, and wet scales."
+      },
+      {
+        id: "q12", sec: "3.2",
+        stem: "Look at a garden spider (8 legs) and a honeybee (6 legs).\nWhich statements are correct?\n(1) Both are invertebrates without a backbone.\n(2) Both belong to the insect group.\n(3) A spider has more legs than a honeybee.",
+        opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"],
+        ans: 1,
+        tip: "Tip: Both are invertebrates (1) and spiders have 8 vs 6 legs (3). Insects only have 6 legs, so spiders are NOT insects."
+      },
+
+      // --- 3.3 Plant Classification ---
+      {
+        id: "q13", sec: "3.3",
+        stem: "How do flowering plants mainly differ from non-flowering plants?",
+        opts: ["Only flowering plants can carry out photosynthesis", "Only flowering plants produce flowers and fruits", "Only flowering plants have green leaves and stems", "Only flowering plants can grow tall in bright sun"],
+        ans: 1,
+        tip: "Tip: All green plants photosynthesise, but only flowering plants produce flowers and seeds inside fruits."
+      },
+      {
+        id: "q14", sec: "3.3",
+        stem: "Which non-flowering plant group contains tiny water-carrying tubes (vascular tissues) inside its stems and leaves?",
+        opts: ["Mosses growing on wet shady rocks", "Ferns growing in damp woodland areas", "Green algae floating in garden ponds", "Mushroom fungi growing on dead logs"],
+        ans: 1,
+        tip: "Tip: Ferns and pine trees have vascular tubes like little pipes to move water. Mosses do NOT."
+      },
+      {
+        id: "q15", sec: "3.3",
+        stem: "You turn over a fern leaf and find small brown dots arranged in rows. What are these dots used for?",
+        opts: ["Making sweet nectar to attract bees", "Storing naked seeds inside hard shells", "Releasing tiny spores to make new plants", "Collecting rainwater for the deep roots"],
+        ans: 2,
+        tip: "Tip: Ferns have no flowers or seeds—they reproduce using spores made under their leaves."
+      },
+      {
+        id: "q16", sec: "3.3",
+        stem: "Which feature helps identify a pine tree (gymnosperm) as a non-flowering seed plant?",
+        opts: ["It produces bright pink petals every spring", "It reproduces only with spores under leaves", "It has no roots, no stems, and no water tubes", "It produces cones carrying naked seeds"],
+        ans: 3,
+        tip: "Tip: Pine trees make seeds inside woody cones rather than flowers and fruits."
+      },
+      {
+        id: "q17", sec: "3.3",
+        stem: "Why are mosses usually very short and found in damp, shady places?",
+        opts: ["They lack vascular tubes and true deep roots", "They need freezing snow all year to survive", "Their heavy flowers pull them down to earth", "They cannot make their own food using light"],
+        ans: 0,
+        tip: "Tip: Without water-carrying tubes or true roots, mosses stay small and absorb water directly in damp shade."
+      },
+      {
+        id: "q18", sec: "3.3",
+        stem: "Compare a hibiscus, a pine tree, and a fern.\nWhich statements are correct?\n(1) Both hibiscus and pine tree make seeds.\n(2) Only hibiscus produces flowers and fruits.\n(3) Fern reproduces using spores instead of seeds.",
+        opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"],
+        ans: 3,
+        tip: "Tip: All three statements are true! Hibiscus = flowering seed; Pine = cone seed; Fern = spores."
+      },
+
+      // --- 3.4 Habitats & Adaptations ---
+      {
+        id: "q19", sec: "3.4",
+        stem: "A cactus in a dry desert has needle-like spines instead of wide flat leaves. How does this help it survive?",
+        opts: ["It traps flying insects for extra sugar", "It cuts down water loss by evaporation", "It absorbs more salt out of desert sand", "It floats above hot sand during windstorms"],
+        ans: 1,
+        tip: "Tip: Narrow spines have a very small surface area, which greatly reduces water loss in hot dry deserts."
+      },
+      {
+        id: "q20", sec: "3.4",
+        stem: "Which pair of adaptations best helps a polar bear survive in the freezing Arctic?",
+        opts: ["Thin damp skin and very large flat ears", "Thick fat layer (blubber) and white fur", "Hollow flying bones and sharp curved beak", "Bright warning stripes and long forked tongue"],
+        ans: 1,
+        tip: "Tip: Blubber and dense fur trap body heat; white fur blends with snow for camouflage."
+      },
+      {
+        id: "q21", sec: "3.4",
+        stem: "Why do some mangrove trees grow breathing roots sticking UP out of the muddy coastal shore?",
+        opts: ["To catch rainwater falling from dark clouds", "To scare away hungry crabs during low tide", "To take in oxygen from air in soggy mud", "To store colourful seeds until summer comes"],
+        ans: 2,
+        tip: "Tip: Waterlogged mangrove mud has very little air, so breathing roots stick upward to absorb oxygen."
+      },
+      {
+        id: "q22", sec: "3.4",
+        stem: "A fish has a smooth, streamlined body shape pointing slightly at both ends. What is the main advantage?",
+        opts: ["It helps the fish chew tough water weeds", "It cuts down water resistance when swimming", "It stops the fish from drying out in air", "It keeps the fish warm inside icy streams"],
+        ans: 1,
+        tip: "Tip: A streamlined body lets water flow smoothly past, reducing drag so the fish swims faster using less energy."
+      },
+      {
+        id: "q23", sec: "3.4",
+        stem: "A stick insect looks almost identical to a thin brown twig on a branch. What is this adaptation called?",
+        opts: ["Hibernation during cold winter months", "Excretion of bitter waste chemicals", "Camouflage to blend into its habitat", "Respiration without needing any oxygen"],
+        ans: 2,
+        tip: "Tip: Camouflage helps animals match their surroundings so predators are less likely to spot them."
+      },
+      {
+        id: "q24", sec: "3.4",
+        stem: "A water lily lives on a sunny pond.\nWhich features help it adapt to living on water?\n(1) Waxy upper leaf surface sheds extra water.\n(2) Air spaces inside stems help leaves float.\n(3) Breathing pores (stomata) sit on top of leaves.",
+        opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"],
+        ans: 3,
+        tip: "Tip: All three help water lilies float steadily, shed water, and exchange gases directly with the air above."
+      },
+
+      // --- 3.5 Dichotomous Keys ---
+      {
+        id: "q25", sec: "3.5",
+        stem: "When building a good dichotomous key, which rule must every question pair follow?",
+        opts: ["Use clear, observable physical body features", "Use opinions like cute, ugly, or interesting", "Split plants into four different groups at once", "Describe where the animal prefers to sleep"],
+        ans: 0,
+        tip: "Tip: Good dichotomous keys always use objective, observable, two-choice physical traits (e.g., legs, wings, feathers)."
+      },
+      {
+        id: "q26", sec: "3.5",
+        stem: "Trace this key to identify an animal that has a backbone, NO feathers, and NO fur or hair, but has dry scales:",
+        key: "1a  Has a backbone .................... go to 2\n1b  No backbone ....................... Spider\n2a  Has feathers ...................... Penguin\n2b  No feathers ....................... go to 3\n3a  Has hair/fur ...................... Bat\n3b  No hair/fur, has dry scales ....... Gecko",
+        opts: ["Spider", "Penguin", "Bat", "Gecko"],
+        ans: 3,
+        tip: "Tip: Follow the path step by step: 1a (backbone) → 2b (no feathers) → 3b (dry scales) = Gecko!"
+      },
+      {
+        id: "q27", sec: "3.5",
+        stem: "Use the plant key below. Which plant has water tubes (vascular tissue), NO flowers, and reproduces by spores?",
+        key: "1a  Has water tubes ................... go to 2\n1b  No water tubes .................... Moss\n2a  Produces flowers .................. Hibiscus\n2b  No flowers ........................ go to 3\n3a  Makes cones with seeds ............ Pine\n3b  Makes spores under leaves ......... Fern",
+        opts: ["Moss", "Hibiscus", "Pine", "Fern"],
+        ans: 3,
+        tip: "Tip: Path: 1a (has tubes) → 2b (no flowers) → 3b (makes spores) = Fern."
+      },
+      {
+        id: "q28", sec: "3.5",
+        stem: "Use the invertebrate key below to identify a creature with jointed legs and 4 pairs (8 legs) in total:",
+        key: "1a  No jointed legs ................... go to 2\n1b  Has jointed legs .................. go to 3\n2a  Soft body with coiled shell ....... Snail\n2b  Long body with rings, no shell .... Earthworm\n3a  3 pairs of legs (6 legs) .......... Bee\n3b  4 pairs of legs (8 legs) .......... Spider",
+        opts: ["Snail", "Earthworm", "Bee", "Spider"],
+        ans: 3,
+        tip: "Tip: 1b (jointed legs) → 3b (4 pairs = 8 legs) = Spider."
+      },
+      {
+        id: "q29", sec: "3.5",
+        stem: "Which pair of statements is a VALID couplet for a dichotomous key about birds?",
+        opts: ["1a. Looks very pretty / 1b. Looks quite plain", "1a. Has webbed feet / 1b. Does not have webbed feet", "1a. Flies very fast / 1b. Eats small red seeds", "1a. Is fairly big / 1b. Lives in tall green trees"],
+        ans: 1,
+        tip: "Tip: Only 'webbed feet vs no webbed feet' is exact, observable, opposite, and covers every bird fairly."
+      },
+      {
+        id: "q30", sec: "3.5",
+        stem: "According to the key below, which organism follows the path 1b → 3a?",
+        key: "1a  Lives mainly on land .............. go to 2\n1b  Lives mainly in water ............. go to 3\n2a  Has 4 legs and a shell ............ Tortoise\n2b  Has 2 wings and feathers .......... Eagle\n3a  Has gills and fins ................ Clownfish\n3b  Has lungs and feeds milk .......... Dolphin",
+        opts: ["Tortoise", "Eagle", "Clownfish", "Dolphin"],
+        ans: 2,
+        tip: "Tip: 1b sends you to step 3 (lives in water), and 3a selects gills and fins = Clownfish."
+      },
+
+      // --- 3.6 Biodiversity & Conservation ---
+      {
+        id: "q31", sec: "3.6",
+        stem: "Why does high biodiversity help keep a natural ecosystem stable?",
+        opts: ["Every animal eats the exact same single plant", "More food links mean species recover better", "It stops any rainfall from reaching the soil", "It prevents plants from releasing oxygen gas"],
+        ans: 1,
+        tip: "Tip: High biodiversity means complex food webs—if one food source drops, others help balance the ecosystem."
+      },
+      {
+        id: "q32", sec: "3.6",
+        stem: "Which human activity is a MAJOR cause of habitat destruction that threatens endangered species?",
+        opts: ["Setting up protected country parks and reserves", "Planting native trees along bare mountain slopes", "Clearing large forests for farms and highways", "Cleaning plastic litter from local sandy beaches"],
+        ans: 2,
+        tip: "Tip: Clearing forests destroys animals' homes, food sources, and shelter."
+      },
+      {
+        id: "q33", sec: "3.6",
+        stem: "Why is it harmful to release unwanted exotic pet turtles (e.g., red-eared sliders) into a Hong Kong pond?",
+        opts: ["They take food and space from native turtles", "They make the pond water freeze during summer", "They turn every water plant into dry cactus", "They stop sunlight from reaching the pond surface"],
+        ans: 0,
+        tip: "Tip: Non-native pets can become invasive species that outcompete local wildlife."
+      },
+      {
+        id: "q34", sec: "3.6",
+        stem: "Elephants in Africa are heavily threatened by illegal poaching for ivory tusks. Which conservation action targets this threat most directly?",
+        opts: ["Cutting down grass fields around wildlife parks", "Strict bans on ivory trade and anti-poaching laws", "Moving wild elephants onto snowy Arctic islands", "Allowing tourists to collect fallen ivory freely"],
+        ans: 1,
+        tip: "Tip: Match the solution to the threat—poaching is fought through strict international trade bans and law enforcement."
+      },
+      {
+        id: "q35", sec: "3.6",
+        stem: "How do seed banks help protect rare and endangered plant species?",
+        opts: ["By turning rare plants into wooden furniture", "By storing dry seeds safely to save plant genes", "By selling wild orchids freely in street shops", "By clearing gardens to build wide parking lots"],
+        ans: 1,
+        tip: "Tip: Seed banks preserve genetic material for rare plants so they can be replanted even if wild habitats suffer."
+      },
+      {
+        id: "q36", sec: "3.6",
+        stem: "Which everyday actions can S1 students in Hong Kong take to help protect biodiversity?\n(1) Reduce single-use plastic to keep oceans cleaner.\n(2) Stay on marked hiking trails in country parks.\n(3) Buy souvenirs made from rare wild corals.",
+        opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2) and (3)"],
+        ans: 0,
+        tip: "Tip: Reducing plastic (1) and staying on trails (2) help nature. Never buy products made from endangered wildlife (3)!"
+      }
+    ];
+
+    /* ============================================================
+       2. 8-BIT WEB AUDIO FX ENGINE (ZERO EXTERNAL FILES)
+       ============================================================ */
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      ensure() {
+        if (!this.enabled) return null;
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        } catch (err) {
+          return null;
+        }
+      },
+      beep(freq, dur = 0.09, type = "square", vol = 0.08, delay = 0, slideTo = null) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (err) {}
+      },
+      eat() {
+        this.beep(523, 0.07, "square", 0.07, 0, 784);
+        this.beep(1046, 0.08, "triangle", 0.06, 0.05);
+      },
+      goldApple() {
+        [523, 659, 784, 1046].forEach((f, i) => this.beep(f, 0.12, "square", 0.06, i * 0.06));
+      },
+      warp() {
+        this.beep(280, 0.1, "triangle", 0.06, 0, 620);
+      },
+      correct() {
+        this.beep(659, 0.09, "square", 0.06, 0);
+        this.beep(880, 0.16, "triangle", 0.08, 0.07);
+      },
+      wrong() {
+        this.beep(220, 0.14, "sawtooth", 0.06, 0, 145);
+      },
+      shieldSave() {
+        this.beep(392, 0.1, "triangle", 0.08, 0, 880);
+        this.beep(988, 0.18, "sine", 0.07, 0.08);
+      },
+      perfect() {
+        [523, 659, 784, 1046, 1318].forEach((f, i) => this.beep(f, 0.15, "square", 0.055, i * 0.065));
+      },
+      gameOver() {
+        [330, 294, 247, 196].forEach((f, i) => this.beep(f, 0.18, "sawtooth", 0.055, i * 0.11));
+      },
+      click() {
+        this.beep(520, 0.045, "square", 0.04);
+      },
+      tick(go = false) {
+        this.beep(go ? 880 : 440, go ? 0.2 : 0.08, "square", 0.06);
+      }
+    };
+
+    /* ============================================================
+       3. THEME PALETTES & PIXEL-MATRIX SPRITES (12x12)
+       ============================================================ */
+    const THEMES = {
+      classic: {
+        boardA: "#8bc34a", boardB: "#7cb342", deco1: "#689f38", deco2: "#fff59d",
+        border: "#3a5f27", warp: "#15aabf",
+        snakeHead: "#1b5e20", snakeBody: "#2e7d32", snakeAlt: "#388e3c", snakeBelly: "#a5d6a7",
+        appleMain: "#e53935", appleDark: "#b71c1c", appleShine: "#ffcdd2",
+        goldMain: "#fbc02d", goldDark: "#f57f17", goldShine: "#fff9c4",
+        stem: "#6d4c41", leaf: "#2e7d32", ink: "#1b281f", eye: "#ffffff", pupil: "#111111"
+      },
+      gameboy: {
+        boardA: "#9bbc0f", boardB: "#8bac0f", deco1: "#6f910b", deco2: "#c6d870",
+        border: "#0f380f", warp: "#0f380f",
+        snakeHead: "#0f380f", snakeBody: "#306230", snakeAlt: "#224a22", snakeBelly: "#9bbc0f",
+        appleMain: "#0f380f", appleDark: "#071e07", appleShine: "#9bbc0f",
+        goldMain: "#0f380f", goldDark: "#306230", goldShine: "#e2f0a8",
+        stem: "#0f380f", leaf: "#306230", ink: "#0f380f", eye: "#d7e894", pupil: "#0f380f"
+      },
+      arcade: {
+        boardA: "#162038", boardB: "#1c2846", deco1: "#28365c", deco2: "#64748b",
+        border: "#f5b942", warp: "#22d3ee",
+        snakeHead: "#4ade80", snakeBody: "#22c55e", snakeAlt: "#16a34a", snakeBelly: "#bbf7d0",
+        appleMain: "#f43f5e", appleDark: "#be123c", appleShine: "#fda4af",
+        goldMain: "#fbbf24", goldDark: "#d97706", goldShine: "#fef08a",
+        stem: "#d97706", leaf: "#4ade80", ink: "#0f172a", eye: "#ffffff", pupil: "#0f172a"
+      }
+    };
+
+    const SPEEDS = {
+      chill: 0.195,
+      normal: 0.145,
+      turbo: 0.105
+    };
+
+    // 12x12 pixel matrix for regular apple and golden quiz apple
+    const APPLE_MAP = [
+      "......T.....",
+      "......TLL...",
+      "...MMMMMM...",
+      "..MSMMMMMD..",
+      "..SMMMMMMD..",
+      "..MMMMMMMD..",
+      "..MMMMMMMD..",
+      "..MMMMMMMD..",
+      "..MMMMMMMD..",
+      "...DDDDDD...",
+      "............",
+      "............"
+    ];
+
+    const GOLD_MAP = [
+      "......T.....",
+      "......TLL...",
+      "...GGGGGG...",
+      "..GSGQQQGD..",
+      "..SGGGGQGD..",
+      "..GGGQQGGD..",
+      "..GGGQGGGD..",
+      "..GGGGGGGD..",
+      "..GGGQGGGD..",
+      "...DDDDDD...",
+      "............",
+      "............"
+    ];
+
+    /* ============================================================
+       4. IN-MEMORY GLOBAL STATS (NO localStorage)
+       ============================================================ */
+    const Stats = {
+      bestScore: 0,
+      totalApples: 0,
+      quizCorrect: 0,
+      quizTotal: 0,
+      bySection: {
+        "3.1": { right: 0, total: 0 },
+        "3.2": { right: 0, total: 0 },
+        "3.3": { right: 0, total: 0 },
+        "3.4": { right: 0, total: 0 },
+        "3.5": { right: 0, total: 0 },
+        "3.6": { right: 0, total: 0 }
+      },
+      missed: [], // unique by question id
+      record(q, pickedIdx) {
+        this.quizTotal++;
+        const secStat = this.bySection[q.sec];
+        if (secStat) secStat.total++;
+        if (pickedIdx === q.ans) {
+          this.quizCorrect++;
+          if (secStat) secStat.right++;
+        } else {
+          if (!this.missed.some(m => m.q.id === q.id)) {
+            this.missed.unshift({ q, pickedIdx });
+          }
+        }
+        SiteUI.renderStats();
+      },
+      resetAll() {
+        this.bestScore = 0;
+        this.totalApples = 0;
+        this.quizCorrect = 0;
+        this.quizTotal = 0;
+        Object.keys(this.bySection).forEach(k => {
+          this.bySection[k] = { right: 0, total: 0 };
+        });
+        this.missed = [];
+        document.getElementById("hud-best").textContent = "0";
+        SiteUI.renderStats();
+      }
+    };
+
+    /* ============================================================
+       5. PIXEL BIOSNAKE GAME ENGINE
+       ============================================================ */
+    const canvas = document.getElementById("game-canvas");
+    const ctx = canvas.getContext("2d");
+    const stageEl = document.getElementById("canvas-stage");
+
+    const Game = {
+      themeKey: "classic",
+      speedKey: "normal",
+      COLS: 22,
+      ROWS: 14,
+      CELL: 34,
+
+      status: "title", // title | playing | paused | quiz | countdown | gameover
+      snake: [],
+      dir: { x: 1, y: 0 },
+      inputQueue: [],
+      apple: { x: 15, y: 7, isQuiz: false },
+      deco: [],
+      particles: [],
+      popups: [],
+
+      score: 0,
+      applesEaten: 0,
+      applesInBatch: 0,
+      shields: 0,
+      invuln: 0,
+      runQuizRight: 0,
+      runQuizTotal: 0,
+      runMissed: [],
+
+      questionBag: [],
+      activeQuiz: [],
+      quizAnswers: {},
+      quizSavedScroll: 0,
+
+      moveAccum: 0,
+      countdownTimer: 0,
+      lastFrame: 0,
+      animTime: 0,
+
+      init() {
+        this.resizeCanvas();
+        this.initDeco();
+        this.resetBoard(true);
+        this.updateHUD();
+        this.lastFrame = performance.now();
+        requestAnimationFrame(this.loop.bind(this));
+      },
+
+      initDeco() {
+        this.deco = [];
+        for (let i = 0; i < 24; i++) {
+          this.deco.push({
+            x: (i * 7 + 3) % this.COLS,
+            y: (i * 5 + 2) % this.ROWS,
+            type: i % 3
+          });
+        }
+      },
+
+      resizeCanvas() {
+        const rect = stageEl.getBoundingClientRect();
+        const availW = Math.max(260, rect.width - 14);
+        const availH = Math.max(220, rect.height - 14);
+        const narrow = window.innerWidth < 600;
+        const targetCols = narrow ? 14 : 22;
+        const targetRows = narrow ? 13 : 14;
+
+        this.COLS = targetCols;
+        this.ROWS = targetRows;
+        this.CELL = Math.max(16, Math.min(48, Math.floor(Math.min(availW / this.COLS, availH / this.ROWS))));
+
+        const cssW = this.COLS * this.CELL;
+        const cssH = this.ROWS * this.CELL;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.style.width = cssW + "px";
+        canvas.style.height = cssH + "px";
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+
+        // Clamp entities inside resized grid if needed
+        if (this.snake.length) {
+          this.snake.forEach(seg => {
+            seg.x = ((seg.x % this.COLS) + this.COLS) % this.COLS;
+            seg.y = ((seg.y % this.ROWS) + this.ROWS) % this.ROWS;
+          });
+          this.apple.x = Math.min(this.COLS - 1, Math.max(0, this.apple.x));
+          this.apple.y = Math.min(this.ROWS - 1, Math.max(0, this.apple.y));
+        }
+        this.initDeco();
+      },
+
+      resetBoard(isDemo = false) {
+        const cx = Math.floor(this.COLS / 2);
+        const cy = Math.floor(this.ROWS / 2);
+        this.snake = [
+          { x: cx, y: cy },
+          { x: cx - 1, y: cy },
+          { x: cx - 2, y: cy }
+        ];
+        this.dir = { x: 1, y: 0 };
+        this.inputQueue = [];
+        this.particles = [];
+        this.popups = [];
+        this.score = 0;
+        this.applesEaten = 0;
+        this.applesInBatch = 0;
+        this.shields = 0;
+        this.invuln = 0;
+        this.runQuizRight = 0;
+        this.runQuizTotal = 0;
+        this.runMissed = [];
+        this.moveAccum = 0;
+        this.spawnApple(false);
+        if (!isDemo) this.updateHUD();
+      },
+
+      startGame() {
+        SFX.click();
+        this.hideAllOverlays();
+        this.resetBoard(false);
+        this.status = "playing";
+        this.updateHUD();
+      },
+
+      goToCover() {
+        SFX.click();
+        this.hideAllOverlays();
+        this.resetBoard(true);
+        this.status = "title";
+        document.getElementById("overlay-title").classList.remove("hidden");
+        this.updateHUD();
+      },
+
+      hideAllOverlays() {
+        document.getElementById("overlay-title").classList.add("hidden");
+        document.getElementById("overlay-pause").classList.add("hidden");
+        document.getElementById("modal-quiz").classList.add("hidden");
+        document.getElementById("modal-gameover").classList.add("hidden");
+      },
+
+      togglePause() {
+        if (this.status === "playing") {
+          this.status = "paused";
+          document.getElementById("overlay-pause").classList.remove("hidden");
+          SFX.click();
+        } else if (this.status === "paused") {
+          this.status = "playing";
+          document.getElementById("overlay-pause").classList.add("hidden");
+          SFX.click();
+        }
+      },
+
+      queueDirection(x, y) {
+        if (this.status !== "playing") return;
+        const last = this.inputQueue.length ? this.inputQueue[this.inputQueue.length - 1] : this.dir;
+        // Block immediate 180-degree reversal and duplicates
+        if ((x === -last.x && y === -last.y) || (x === last.x && y === last.y)) return;
+        if (this.inputQueue.length < 2) {
+          this.inputQueue.push({ x, y });
+        }
+      },
+
+      spawnApple(isQuiz) {
+        let pos = null;
+        for (let tries = 0; tries < 200; tries++) {
+          const rx = Math.floor(Math.random() * this.COLS);
+          const ry = Math.floor(Math.random() * this.ROWS);
+          if (!this.snake.some(s => s.x === rx && s.y === ry)) {
+            pos = { x: rx, y: ry };
+            break;
+          }
+        }
+        if (!pos) pos = { x: 0, y: 0 };
+        this.apple = { x: pos.x, y: pos.y, isQuiz };
+      },
+
+      spawnBurst(gx, gy, color, count = 10) {
+        const cx = (gx + 0.5) * this.CELL;
+        const cy = (gy + 0.5) * this.CELL;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 45 + Math.random() * 110;
+          this.particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            size: Math.max(3, Math.floor(this.CELL * 0.16)),
+            color,
+            life: 0.35 + Math.random() * 0.25,
+            maxLife: 0.6
+          });
+        }
+      },
+
+      addPopup(gx, gy, text, color) {
+        this.popups.push({
+          x: (gx + 0.5) * this.CELL,
+          y: Math.max(18, gy * this.CELL),
+          text,
+          color,
+          life: 0.9,
+          maxLife: 0.9
+        });
+      },
+
+      pullThreeQuestions() {
+        const picked = [];
+        while (picked.length < 3) {
+          if (this.questionBag.length === 0) {
+            this.questionBag = QUESTIONS.map((_, idx) => idx);
+            for (let i = this.questionBag.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [this.questionBag[i], this.questionBag[j]] = [this.questionBag[j], this.questionBag[i]];
+            }
+          }
+          const idx = this.questionBag.pop();
+          if (!picked.some(p => p.origIdx === idx)) {
+            picked.push({ origIdx: idx, q: QUESTIONS[idx] });
+          }
+        }
+        return picked;
+      },
+
+      openQuiz() {
+        this.status = "quiz";
+        this.activeQuiz = this.pullThreeQuestions();
+        this.quizAnswers = {};
+        document.getElementById("quiz-body").scrollTop = 0;
+        document.getElementById("modal-quiz").classList.remove("hidden");
+        this.renderQuizModal();
+      },
+
+      answerQuiz(slotIdx, optIdx) {
+        if (Object.prototype.hasOwnProperty.call(this.quizAnswers, slotIdx)) return;
+        const body = document.getElementById("quiz-body");
+        this.quizSavedScroll = body.scrollTop;
+
+        const { q } = this.activeQuiz[slotIdx];
+        this.quizAnswers[slotIdx] = optIdx;
+        this.runQuizTotal++;
+        Stats.record(q, optIdx);
+
+        if (optIdx === q.ans) {
+          this.score += 1;
+          this.runQuizRight++;
+          SFX.correct();
+        } else {
+          if (!this.runMissed.some(m => m.q.id === q.id)) {
+            this.runMissed.push({ q, pickedIdx: optIdx });
+          }
+          SFX.wrong();
+        }
+
+        if (this.score > Stats.bestScore) Stats.bestScore = this.score;
+
+        const answeredCount = Object.keys(this.quizAnswers).length;
+        if (answeredCount === 3) {
+          const batchRight = this.activeQuiz.filter((item, i) => this.quizAnswers[i] === item.q.ans).length;
+          if (batchRight === 3) {
+            this.score += 5;
+            this.shields += 1;
+            if (this.score > Stats.bestScore) Stats.bestScore = this.score;
+            SFX.perfect();
+          }
+        }
+
+        this.updateHUD();
+        this.renderQuizModal();
+        body.scrollTop = this.quizSavedScroll;
+      },
+
+      renderQuizModal() {
+        const body = document.getElementById("quiz-body");
+        const progEl = document.getElementById("quiz-progress");
+        const msgEl = document.getElementById("quiz-summary-msg");
+        const contBtn = document.getElementById("btn-quiz-continue");
+        const letters = ["A", "B", "C", "D"];
+
+        const answeredCount = Object.keys(this.quizAnswers).length;
+        progEl.textContent = `${answeredCount} / 3`;
+
+        body.innerHTML = this.activeQuiz.map((entry, slotIdx) => {
+          const q = entry.q;
+          const picked = Object.prototype.hasOwnProperty.call(this.quizAnswers, slotIdx)
+            ? this.quizAnswers[slotIdx]
+            : null;
+          const isAnswered = picked !== null;
+          const isRight = picked === q.ans;
+
+          return `
+            <div class="quiz-q-card">
+              <div class="qb-card-head">
+                <span class="q-tag">Q${slotIdx + 1} · SECTION ${q.sec}</span>
+                ${isAnswered ? `<span class="q-tag" style="background:${isRight ? "var(--ok-soft)" : "var(--danger-soft)"};">${isRight ? "CORRECT +1" : "WRONG"}</span>` : ""}
+              </div>
+              <div class="q-stem">${escapeHTML(q.stem)}</div>
+              ${q.key ? `<div class="q-key-box">${escapeHTML(q.key)}</div>` : ""}
+              <div class="q-opts">
+                ${q.opts.map((opt, optIdx) => {
+                  let cls = "q-opt";
+                  if (isAnswered) {
+                    if (optIdx === q.ans) cls += " selected-ok";
+                    else if (optIdx === picked) cls += " selected-bad";
+                  }
+                  return `
+                    <button class="${cls}" data-quiz-slot="${slotIdx}" data-quiz-opt="${optIdx}" ${isAnswered ? "disabled" : ""}>
+                      <span class="q-opt-letter">${letters[optIdx]}.</span>
+                      <span>${escapeHTML(opt)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${isAnswered ? `<div class="q-tip ${isRight ? "ok" : "bad"}">${escapeHTML(q.tip)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        body.querySelectorAll("[data-quiz-slot]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            this.answerQuiz(
+              parseInt(btn.getAttribute("data-quiz-slot"), 10),
+              parseInt(btn.getAttribute("data-quiz-opt"), 10)
+            );
+          });
+        });
+
+        if (answeredCount === 3) {
+          const batchRight = this.activeQuiz.filter((item, i) => this.quizAnswers[i] === item.q.ans).length;
+          if (batchRight === 3) {
+            msgEl.textContent = "PERFECT 3/3! Bonus +5 score and +1 Shield awarded!";
+            msgEl.style.color = "var(--ok)";
+          } else {
+            msgEl.textContent = `You got ${batchRight} / 3 right! Ready to return to the board.`;
+            msgEl.style.color = "var(--ink)";
+          }
+          contBtn.disabled = false;
+        } else {
+          msgEl.textContent = `Answer all 3 questions to continue (${3 - answeredCount} left).`;
+          msgEl.style.color = "var(--ink)";
+          contBtn.disabled = true;
+        }
+      },
+
+      continueFromQuiz() {
+        SFX.tick(false);
+        document.getElementById("modal-quiz").classList.add("hidden");
+        this.status = "countdown";
+        this.countdownTimer = 2.4;
+        this.lastTickShown = 3;
+      },
+
+      triggerGameOver() {
+        this.status = "gameover";
+        SFX.gameOver();
+        if (this.score > Stats.bestScore) Stats.bestScore = this.score;
+        this.updateHUD();
+        SiteUI.renderStats();
+
+        document.getElementById("go-score").textContent = this.score;
+        document.getElementById("go-best").textContent = Stats.bestScore;
+        document.getElementById("go-apples").textContent = this.applesEaten;
+        document.getElementById("go-quiz-acc").textContent =
+          this.runQuizTotal > 0 ? `${this.runQuizRight}/${this.runQuizTotal}` : "--";
+
+        const missedEl = document.getElementById("go-missed-list");
+        const letters = ["A", "B", "C", "D"];
+        if (this.runMissed.length === 0) {
+          missedEl.innerHTML = `<div class="q-tip ok">Awesome! No missed questions during this run.</div>`;
+        } else {
+          missedEl.innerHTML = this.runMissed.map(m => `
+            <div class="review-item">
+              <div><strong>[${m.q.sec}] ${escapeHTML(m.q.stem)}</strong></div>
+              <div style="margin-top:4px;">Correct: <strong>${letters[m.q.ans]}. ${escapeHTML(m.q.opts[m.q.ans])}</strong></div>
+              <div style="color:var(--ink-muted);margin-top:3px;">${escapeHTML(m.q.tip)}</div>
+            </div>
+          `).join("");
+        }
+
+        document.getElementById("modal-gameover").classList.remove("hidden");
+      },
+
+      updateHUD() {
+        document.getElementById("hud-score").textContent = this.score;
+        document.getElementById("hud-best").textContent = Stats.bestScore;
+        document.getElementById("hud-shields").textContent = this.shields;
+
+        // 3-apple progress pips
+        const meter = document.getElementById("hud-apple-meter");
+        const pips = [];
+        for (let i = 0; i < 3; i++) {
+          const isThird = i === 2;
+          const filled = i < this.applesInBatch;
+          const goldNext = isThird && this.applesInBatch === 2;
+          const fill = isThird ? "#fbc02d" : "#e53935";
+          const dark = isThird ? "#f57f17" : "#b71c1c";
+          pips.push(`
+            <span class="apple-pip ${filled ? "filled" : ""} ${goldNext ? "gold-next" : ""}">
+              <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges">
+                <rect x="4" y="0" width="1" height="1" fill="#795548"/>
+                <rect x="2" y="1" width="4" height="5" fill="${fill}"/>
+                <rect x="1" y="2" width="6" height="3" fill="${fill}"/>
+                <rect x="2" y="6" width="4" height="1" fill="${dark}"/>
+                ${isThird ? `<rect x="3" y="2" width="2" height="1" fill="#111"/><rect x="4" y="3" width="1" height="1" fill="#111"/><rect x="3" y="5" width="1" height="1" fill="#111"/>` : `<rect x="2" y="2" width="1" height="1" fill="#fff"/>`}
+              </svg>
+            </span>
+          `);
+        }
+        meter.innerHTML = pips.join("");
+      },
+
+      stepSnake(isDemo = false) {
+        const pal = THEMES[this.themeKey];
+        if (isDemo) {
+          // Friendly autonomous steering on cover screen
+          const head = this.snake[0];
+          const dirs = [
+            { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }
+          ].filter(d => !(d.x === -this.dir.x && d.y === -this.dir.y));
+
+          const safeDirs = dirs.filter(d => {
+            const tx = (head.x + d.x + this.COLS) % this.COLS;
+            const ty = (head.y + d.y + this.ROWS) % this.ROWS;
+            return !this.snake.slice(0, -1).some(s => s.x === tx && s.y === ty);
+          });
+          if (safeDirs.length) {
+            safeDirs.sort((a, b) => {
+              const ax = (head.x + a.x + this.COLS) % this.COLS;
+              const ay = (head.y + a.y + this.ROWS) % this.ROWS;
+              const bx = (head.x + b.x + this.COLS) % this.COLS;
+              const by = (head.y + b.y + this.ROWS) % this.ROWS;
+              const da = Math.abs(ax - this.apple.x) + Math.abs(ay - this.apple.y);
+              const db = Math.abs(bx - this.apple.x) + Math.abs(by - this.apple.y);
+              return da - db;
+            });
+            this.dir = safeDirs[0];
+          }
+        } else if (this.inputQueue.length) {
+          this.dir = this.inputQueue.shift();
+        }
+
+        const head = this.snake[0];
+        const rawX = head.x + this.dir.x;
+        const rawY = head.y + this.dir.y;
+        const nx = (rawX + this.COLS) % this.COLS;
+        const ny = (rawY + this.ROWS) % this.ROWS;
+        const wrapped = (nx !== rawX || ny !== rawY);
+
+        if (wrapped && !isDemo) {
+          SFX.warp();
+          this.spawnBurst(head.x, head.y, pal.warp, 6);
+          this.spawnBurst(nx, ny, pal.warp, 6);
+          this.addPopup(nx, ny, "WARP!", pal.warp);
+        }
+
+        // Check self-collision (skip last tail tile unless growing)
+        const ateApple = (nx === this.apple.x && ny === this.apple.y);
+        const bodyCheck = ateApple ? this.snake : this.snake.slice(0, -1);
+        const hitSelf = bodyCheck.some(seg => seg.x === nx && seg.y === ny);
+
+        if (hitSelf && !isDemo) {
+          if (this.invuln > 0) {
+            // Safe blink frames right after shield save
+          } else if (this.shields > 0) {
+            this.shields -= 1;
+            this.invuln = 1.6;
+            SFX.shieldSave();
+            this.spawnBurst(nx, ny, pal.warp, 14);
+            this.addPopup(nx, ny, "SAVED!", pal.warp);
+            this.updateHUD();
+          } else {
+            this.spawnBurst(head.x, head.y, pal.appleMain, 18);
+            this.triggerGameOver();
+            return;
+          }
+        }
+
+        // Move snake forward
+        this.snake.unshift({ x: nx, y: ny });
+        if (!ateApple) {
+          this.snake.pop();
+        } else if (isDemo) {
+          if (this.snake.length > 9) this.snake.pop();
+          this.spawnBurst(nx, ny, this.apple.isQuiz ? pal.goldMain : pal.appleMain, 8);
+          this.spawnApple(Math.random() < 0.25);
+        } else {
+          const wasQuizApple = this.apple.isQuiz;
+          this.score += 1;
+          this.applesEaten += 1;
+          Stats.totalApples += 1;
+          this.applesInBatch += 1;
+          if (this.score > Stats.bestScore) Stats.bestScore = this.score;
+
+          if (wasQuizApple) {
+            SFX.goldApple();
+            this.spawnBurst(nx, ny, pal.goldMain, 16);
+            this.addPopup(nx, ny, "QUIZ!", pal.goldMain);
+            this.applesInBatch = 0;
+            this.spawnApple(false);
+            this.updateHUD();
+            SiteUI.renderStats();
+            this.openQuiz();
+          } else {
+            SFX.eat();
+            this.spawnBurst(nx, ny, pal.appleMain, 10);
+            this.addPopup(nx, ny, "+1", pal.goldShine);
+            const nextIsQuiz = this.applesInBatch === 2;
+            this.spawnApple(nextIsQuiz);
+            this.updateHUD();
+            SiteUI.renderStats();
+          }
+        }
+      },
+
+      loop(now) {
+        const dt = Math.min(0.05, Math.max(0, (now - this.lastFrame) / 1000));
+        this.lastFrame = now;
+        this.animTime += dt;
+
+        if (this.invuln > 0) this.invuln = Math.max(0, this.invuln - dt);
+
+        if (this.status === "title") {
+          this.moveAccum += dt;
+          if (this.moveAccum >= 0.19) {
+            this.moveAccum -= 0.19;
+            this.stepSnake(true);
+          }
+        } else if (this.status === "playing") {
+          const stepDur = SPEEDS[this.speedKey];
+          this.moveAccum += dt;
+          if (this.moveAccum >= stepDur) {
+            this.moveAccum -= stepDur;
+            this.stepSnake(false);
+          }
+        } else if (this.status === "countdown") {
+          this.countdownTimer -= dt;
+          const tickNum = Math.ceil(this.countdownTimer / 0.8);
+          if (tickNum < this.lastTickShown && tickNum > 0) {
+            this.lastTickShown = tickNum;
+            SFX.tick(false);
+          }
+          if (this.countdownTimer <= 0) {
+            SFX.tick(true);
+            this.status = "playing";
+            this.moveAccum = 0;
+          }
+        }
+
+        // Update particles & popups
+        this.particles = this.particles.filter(p => {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+        this.popups = this.popups.filter(pop => {
+          pop.y -= 34 * dt;
+          pop.life -= dt;
+          return pop.life > 0;
+        });
+
+        this.render();
+        requestAnimationFrame(this.loop.bind(this));
+      },
+
+      drawPixelSprite(matrix, gx, gy, pal, bobY = 0) {
+        const pxSize = this.CELL / 12;
+        const startX = gx * this.CELL;
+        const startY = gy * this.CELL + bobY;
+        const colorMap = {
+          T: pal.stem,
+          L: pal.leaf,
+          M: pal.appleMain,
+          D: pal.appleDark,
+          S: pal.appleShine,
+          G: pal.goldMain,
+          Q: pal.ink
+        };
+        if (matrix === GOLD_MAP) {
+          colorMap.S = pal.goldShine;
+          colorMap.D = pal.goldDark;
+        }
+        for (let r = 0; r < 12; r++) {
+          const row = matrix[r];
+          for (let c = 0; c < 12; c++) {
+            const ch = row[c];
+            if (ch === ".") continue;
+            ctx.fillStyle = colorMap[ch] || pal.appleMain;
+            ctx.fillRect(
+              Math.floor(startX + c * pxSize),
+              Math.floor(startY + r * pxSize),
+              Math.ceil(pxSize),
+              Math.ceil(pxSize)
+            );
+          }
+        }
+      },
+
+      render() {
+        const pal = THEMES[this.themeKey];
+        const C = this.CELL;
+        const W = this.COLS * C;
+        const H = this.ROWS * C;
+
+        // 1. Checkerboard pixel turf
+        for (let y = 0; y < this.ROWS; y++) {
+          for (let x = 0; x < this.COLS; x++) {
+            ctx.fillStyle = (x + y) % 2 === 0 ? pal.boardA : pal.boardB;
+            ctx.fillRect(x * C, y * C, C, C);
+          }
+        }
+
+        // 2. Subtle pixel grass tufts & tiny flowers
+        const u = Math.max(2, Math.floor(C / 10));
+        this.deco.forEach(d => {
+          const bx = d.x * C + Math.floor(C * 0.25);
+          const by = d.y * C + Math.floor(C * 0.35);
+          if (d.type === 0) {
+            ctx.fillStyle = pal.deco1;
+            ctx.fillRect(bx, by + u, u, u * 2);
+            ctx.fillRect(bx + u * 2, by, u, u * 3);
+          } else if (d.type === 1) {
+            ctx.fillStyle = pal.deco2;
+            ctx.fillRect(bx + u, by, u, u);
+            ctx.fillStyle = pal.deco1;
+            ctx.fillRect(bx + u, by + u, u, u * 2);
+          }
+        });
+
+        // 3. Subtle warp-gate directional notch ticks along edges
+        ctx.fillStyle = pal.warp;
+        ctx.globalAlpha = 0.45 + Math.sin(this.animTime * 4) * 0.15;
+        for (let x = 2; x < this.COLS; x += 4) {
+          ctx.fillRect(x * C + C * 0.35, 1, C * 0.3, 3);
+          ctx.fillRect(x * C + C * 0.35, H - 4, C * 0.3, 3);
+        }
+        for (let y = 2; y < this.ROWS; y += 4) {
+          ctx.fillRect(1, y * C + C * 0.35, 3, C * 0.3);
+          ctx.fillRect(W - 4, y * C + C * 0.35, 3, C * 0.3);
+        }
+        ctx.globalAlpha = 1;
+
+        // 4. Apple / Golden Quiz Apple
+        const bob = Math.round(Math.sin(this.animTime * 6) * 2);
+        if (this.apple.isQuiz) {
+          // Soft pixel glow halo behind golden apple
+          ctx.fillStyle = pal.goldShine;
+          ctx.globalAlpha = 0.3 + Math.sin(this.animTime * 8) * 0.18;
+          ctx.fillRect(this.apple.x * C - 2, this.apple.y * C - 2, C + 4, C + 4);
+          ctx.globalAlpha = 1;
+          this.drawPixelSprite(GOLD_MAP, this.apple.x, this.apple.y, pal, bob);
+        } else {
+          this.drawPixelSprite(APPLE_MAP, this.apple.x, this.apple.y, pal, bob);
+        }
+
+        // 5. Pixel Snake
+        const blinkSkip = this.invuln > 0 && Math.floor(this.invuln * 14) % 2 === 0;
+        if (!blinkSkip) {
+          for (let i = this.snake.length - 1; i >= 0; i--) {
+            const seg = this.snake[i];
+            const px = seg.x * C;
+            const py = seg.y * C;
+            const pad = i === 0 ? 1 : 2;
+            const sz = C - pad * 2;
+
+            // Body block + inner belly highlight
+            ctx.fillStyle = i === 0
+              ? pal.snakeHead
+              : (i % 2 === 0 ? pal.snakeBody : pal.snakeAlt);
+            ctx.fillRect(px + pad, py + pad, sz, sz);
+
+            // Pixel bevel shine
+            ctx.fillStyle = pal.snakeBelly;
+            ctx.globalAlpha = i === 0 ? 0.35 : 0.28;
+            ctx.fillRect(px + pad + 2, py + pad + 2, Math.max(4, Math.floor(sz * 0.32)), Math.max(3, Math.floor(sz * 0.25)));
+            ctx.globalAlpha = 1;
+
+            // Dark crisp outline border around head
+            if (i === 0) {
+              if (this.shields > 0) {
+                ctx.strokeStyle = pal.warp;
+                ctx.lineWidth = 3;
+                ctx.strokeRect(px + 1, py + 1, C - 2, C - 2);
+              }
+
+              // Eyes oriented to direction
+              const eyeSz = Math.max(4, Math.floor(C * 0.2));
+              const pupSz = Math.max(2, Math.floor(eyeSz * 0.52));
+              let e1, e2;
+              if (this.dir.x === 1) {
+                e1 = { x: px + C * 0.58, y: py + C * 0.18 };
+                e2 = { x: px + C * 0.58, y: py + C * 0.6 };
+              } else if (this.dir.x === -1) {
+                e1 = { x: px + C * 0.2, y: py + C * 0.18 };
+                e2 = { x: px + C * 0.2, y: py + C * 0.6 };
+              } else if (this.dir.y === -1) {
+                e1 = { x: px + C * 0.18, y: py + C * 0.2 };
+                e2 = { x: px + C * 0.6, y: py + C * 0.2 };
+              } else {
+                e1 = { x: px + C * 0.18, y: py + C * 0.58 };
+                e2 = { x: px + C * 0.6, y: py + C * 0.58 };
+              }
+              ctx.fillStyle = pal.eye;
+              ctx.fillRect(e1.x, e1.y, eyeSz, eyeSz);
+              ctx.fillRect(e2.x, e2.y, eyeSz, eyeSz);
+              ctx.fillStyle = pal.pupil;
+              ctx.fillRect(e1.x + 1, e1.y + 1, pupSz, pupSz);
+              ctx.fillRect(e2.x + 1, e2.y + 1, pupSz, pupSz);
+
+              // Flickering red tongue when near the apple
+              const dist = Math.abs(seg.x - this.apple.x) + Math.abs(seg.y - this.apple.y);
+              if (dist <= 3 && Math.sin(this.animTime * 16) > 0) {
+                ctx.fillStyle = pal.appleMain;
+                const tx = px + C / 2 + this.dir.x * (C * 0.56);
+                const ty = py + C / 2 + this.dir.y * (C * 0.56);
+                ctx.fillRect(tx - 2, ty - 2, 4, 4);
+              }
+            }
+          }
+        }
+
+        // 6. Square pixel particles
+        this.particles.forEach(p => {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+        });
+        ctx.globalAlpha = 1;
+
+        // 7. Floating pixel score popups
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const fSize = Math.max(11, Math.floor(C * 0.36));
+        ctx.font = `${fSize}px 'Press Start 2P', monospace`;
+        this.popups.forEach(pop => {
+          ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
+          ctx.fillStyle = "#111";
+          ctx.fillText(pop.text, pop.x + 2, pop.y + 2);
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+        });
+        ctx.globalAlpha = 1;
+
+        // 8. 3-2-1-GO Resume Countdown
+        if (this.status === "countdown") {
+          ctx.fillStyle = "rgba(0,0,0,0.45)";
+          ctx.fillRect(0, 0, W, H);
+          const n = Math.ceil(this.countdownTimer / 0.8);
+          const label = n > 0 ? String(n) : "GO!";
+          ctx.font = `${Math.floor(C * 1.6)}px 'Press Start 2P', monospace`;
+          ctx.fillStyle = "#111";
+          ctx.fillText(label, W / 2 + 4, H / 2 + 4);
+          ctx.fillStyle = pal.goldMain;
+          ctx.fillText(label, W / 2, H / 2);
+        }
+      }
+    };
+
+    /* ============================================================
+       6. WEBSITE UI (TOPICS, 36-QUESTION BANK, STATS, REVIEW)
+       ============================================================ */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const SiteUI = {
+      filterSec: "all",
+      searchQuery: "",
+      revealAll: false,
+      checked: {}, // origIdx -> number (picked option) | "reveal" | "hidden"
+
+      init() {
+        this.renderTopics();
+        this.renderFilters();
+        this.renderQBank();
+        this.renderStats();
+      },
+
+      renderTopics() {
+        const grid = document.getElementById("topics-grid");
+        grid.innerHTML = SECTIONS.map(sec => `
+          <div class="px-card px-rivets topic-card">
+            <div class="topic-top">
+              <span class="topic-code">SECTION ${sec.id}</span>
+              <span class="q-tag">6 Qs</span>
+            </div>
+            <h3 class="topic-name">${sec.title}</h3>
+            <ul class="topic-list">
+              ${sec.bullets.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+            <a href="#quizbank" class="px-btn px-btn-sm px-btn-primary" data-jump-sec="${sec.id}">
+              Practice ${sec.id} &rarr;
+            </a>
+          </div>
+        `).join("");
+
+        grid.querySelectorAll("[data-jump-sec]").forEach(link => {
+          link.addEventListener("click", () => {
+            this.filterSec = link.getAttribute("data-jump-sec");
+            this.renderFilters();
+            this.renderQBank();
+          });
+        });
+      },
+
+      renderFilters() {
+        const el = document.getElementById("qb-filters");
+        const items = [{ id: "all", label: `All (${QUESTIONS.length})` }]
+          .concat(SECTIONS.map(s => ({ id: s.id, label: s.short })));
+        el.innerHTML = items.map(it => `
+          <button class="filter-pill ${this.filterSec === it.id ? "active" : ""}" data-filter="${it.id}">
+            ${it.label}
+          </button>
+        `).join("");
+
+        el.querySelectorAll("[data-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            SFX.click();
+            this.filterSec = btn.getAttribute("data-filter");
+            this.renderFilters();
+            this.renderQBank();
+          });
+        });
+      },
+
+      renderQBank() {
+        const grid = document.getElementById("qb-grid");
+        const term = this.searchQuery.trim().toLowerCase();
+        const letters = ["A", "B", "C", "D"];
+
+        const matches = QUESTIONS.map((q, origIdx) => ({ q, origIdx })).filter(({ q }) => {
+          if (this.filterSec !== "all" && q.sec !== this.filterSec) return false;
+          if (!term) return true;
+          const hay = [q.sec, q.stem, q.key || "", q.tip, ...q.opts].join(" ").toLowerCase();
+          return hay.includes(term);
+        });
+
+        document.getElementById("qb-count-label").textContent =
+          `Showing ${matches.length} of ${QUESTIONS.length} questions`;
+
+        const checkedArr = Object.entries(this.checked).filter(([, v]) => typeof v === "number");
+        const rightCount = checkedArr.filter(([idx, v]) => QUESTIONS[Number(idx)].ans === v).length;
+        document.getElementById("qb-score-label").textContent =
+          `Checked: ${checkedArr.length} / ${QUESTIONS.length} · Right: ${rightCount}`;
+
+        if (matches.length === 0) {
+          grid.innerHTML = `<div class="px-card" style="grid-column:1/-1;text-align:center;">No questions match your search. Try clearing the search box.</div>`;
+          return;
+        }
+
+        grid.innerHTML = matches.map(({ q, origIdx }) => {
+          const picked = Object.prototype.hasOwnProperty.call(this.checked, origIdx)
+            ? this.checked[origIdx]
+            : null;
+          const isPickedAns = typeof picked === "number";
+          const revealed = isPickedAns || picked === "reveal" || (this.revealAll && picked !== "hidden");
+          const isCorrect = isPickedAns && picked === q.ans;
+          const cardCls = !isPickedAns ? "qb-card" : (isCorrect ? "qb-card correct" : "qb-card wrong");
+
+          return `
+            <div class="${cardCls}">
+              <div class="qb-card-head">
+                <span class="q-tag">#${origIdx + 1} · ${q.sec}</span>
+                <button class="px-btn px-btn-sm" data-qb-toggle="${origIdx}">
+                  ${revealed ? "Hide Tip" : "Show Answer"}
+                </button>
+              </div>
+              <div class="q-stem">${escapeHTML(q.stem)}</div>
+              ${q.key ? `<div class="q-key-box">${escapeHTML(q.key)}</div>` : ""}
+              <div class="q-opts">
+                ${q.opts.map((opt, optIdx) => {
+                  let cls = "q-opt";
+                  if (revealed && optIdx === q.ans) cls += " selected-ok";
+                  else if (isPickedAns && optIdx === picked && !isCorrect) cls += " selected-bad";
+                  return `
+                    <button class="${cls}" data-qb-idx="${origIdx}" data-qb-opt="${optIdx}" ${isPickedAns ? "disabled" : ""}>
+                      <span class="q-opt-letter">${letters[optIdx]}.</span>
+                      <span>${escapeHTML(opt)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${revealed ? `<div class="q-tip ${isPickedAns ? (isCorrect ? "ok" : "bad") : ""}"><strong>Answer: ${letters[q.ans]}</strong> — ${escapeHTML(q.tip)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-qb-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const origIdx = parseInt(btn.getAttribute("data-qb-idx"), 10);
+            const optIdx = parseInt(btn.getAttribute("data-qb-opt"), 10);
+            this.checked[origIdx] = optIdx;
+            const q = QUESTIONS[origIdx];
+            Stats.record(q, optIdx);
+            if (optIdx === q.ans) SFX.correct();
+            else SFX.wrong();
+            this.renderQBank();
+          });
+        });
+
+        grid.querySelectorAll("[data-qb-toggle]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            SFX.click();
+            const origIdx = parseInt(btn.getAttribute("data-qb-toggle"), 10);
+            const cur = Object.prototype.hasOwnProperty.call(this.checked, origIdx)
+              ? this.checked[origIdx]
+              : null;
+            const isShown = typeof cur === "number" || cur === "reveal" || (this.revealAll && cur !== "hidden");
+            if (isShown) {
+              this.checked[origIdx] = "hidden";
+            } else {
+              this.checked[origIdx] = "reveal";
+            }
+            this.renderQBank();
+          });
+        });
+      },
+
+      renderStats() {
+        document.getElementById("stat-best").textContent = Stats.bestScore;
+        document.getElementById("stat-apples").textContent = Stats.totalApples;
+        document.getElementById("stat-accuracy").textContent =
+          Stats.quizTotal > 0 ? `${Math.round((Stats.quizCorrect / Stats.quizTotal) * 100)}%` : "--";
+        document.getElementById("stat-missed-count").textContent = Stats.missed.length;
+
+        const barsEl = document.getElementById("sec-bars");
+        barsEl.innerHTML = SECTIONS.map(sec => {
+          const st = Stats.bySection[sec.id];
+          const pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
+          return `
+            <div class="sec-bar-row">
+              <span>${sec.short}</span>
+              <div class="sec-bar-track">
+                <div class="sec-bar-fill" style="width:${pct}%;"></div>
+              </div>
+              <span style="text-align:right;">${st.total > 0 ? `${st.right}/${st.total}` : "0/0"}</span>
+            </div>
+          `;
+        }).join("");
+
+        const reviewEl = document.getElementById("review-list");
+        const letters = ["A", "B", "C", "D"];
+        if (Stats.missed.length === 0) {
+          reviewEl.innerHTML = `<div class="q-tip ok">No missed questions yet. Play the game or practice the Quiz Bank above!</div>`;
+        } else {
+          reviewEl.innerHTML = Stats.missed.map(m => `
+            <div class="review-item">
+              <div><strong>[${m.q.sec}] ${escapeHTML(m.q.stem)}</strong></div>
+              <div style="margin-top:4px;">Correct: <strong>${letters[m.q.ans]}. ${escapeHTML(m.q.opts[m.q.ans])}</strong></div>
+              <div style="color:var(--ink-muted);margin-top:3px;">${escapeHTML(m.q.tip)}</div>
+            </div>
+          `).join("");
+        }
+      }
+    };
+
+    /* ============================================================
+       7. GLOBAL THEME & EVENT WIRING
+       ============================================================ */
+    function applyTheme(tKey) {
+      if (!THEMES[tKey]) return;
+      Game.themeKey = tKey;
+      document.body.setAttribute("data-theme", tKey);
+      document.querySelectorAll(".theme-dot").forEach(d => {
+        d.classList.toggle("active", d.getAttribute("data-t") === tKey);
+      });
+      document.querySelectorAll("[data-theme-pick]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-theme-pick") === tKey);
+      });
+    }
+
+    // Theme controls (navbar + cover)
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        SFX.click();
+        applyTheme(dot.getAttribute("data-t"));
+      });
+    });
+    document.querySelectorAll("[data-theme-pick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        SFX.click();
+        applyTheme(btn.getAttribute("data-theme-pick"));
+      });
+    });
+
+    // Speed controls
+    document.querySelectorAll("[data-speed]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        SFX.click();
+        Game.speedKey = btn.getAttribute("data-speed");
+        document.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    // CRT & SFX toggles
+    document.getElementById("btn-crt").addEventListener("click", (e) => {
+      const on = document.body.classList.toggle("crt-on");
+      e.currentTarget.classList.toggle("active", on);
+      SFX.click();
+    });
+    document.getElementById("btn-sfx").addEventListener("click", (e) => {
+      SFX.enabled = !SFX.enabled;
+      e.currentTarget.classList.toggle("active", SFX.enabled);
+      if (SFX.enabled) SFX.click();
+    });
+
+    // Mobile nav toggle
+    document.getElementById("btn-menu-toggle").addEventListener("click", () => {
+      document.getElementById("nav-links").classList.toggle("open");
+    });
+    document.querySelectorAll(".nav-link").forEach(a => {
+      a.addEventListener("click", () => {
+        document.getElementById("nav-links").classList.remove("open");
+      });
+    });
+
+    // Game action buttons
+    document.getElementById("btn-start").addEventListener("click", () => Game.startGame());
+    document.getElementById("btn-pause").addEventListener("click", () => Game.togglePause());
+    document.getElementById("btn-resume").addEventListener("click", () => Game.togglePause());
+    document.getElementById("btn-pause-restart").addEventListener("click", () => Game.startGame());
+    document.getElementById("btn-pause-cover").addEventListener("click", () => Game.goToCover());
+    document.getElementById("btn-restart-top").addEventListener("click", () => {
+      if (Game.status === "title") Game.startGame();
+      else Game.startGame();
+    });
+    document.getElementById("btn-quiz-continue").addEventListener("click", () => Game.continueFromQuiz());
+    document.getElementById("btn-go-again").addEventListener("click", () => Game.startGame());
+    document.getElementById("btn-go-cover").addEventListener("click", () => Game.goToCover());
+
+    // Expand in-page fullscreen arcade
+    const arcadeShell = document.getElementById("arcade-shell");
+    const expandBtn = document.getElementById("btn-expand");
+    function setExpanded(on) {
+      arcadeShell.classList.toggle("arcade-expanded", on);
+      expandBtn.textContent = on ? "EXIT" : "EXPAND";
+      setTimeout(() => Game.resizeCanvas(), 30);
+    }
+    expandBtn.addEventListener("click", () => {
+      SFX.click();
+      setExpanded(!arcadeShell.classList.contains("arcade-expanded"));
+    });
+
+    // Pure Grid Direction D-Pad (click / tap — NO mouse dragging on canvas!)
+    document.querySelectorAll("[data-dir]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = btn.getAttribute("data-dir");
+        if (d === "up") Game.queueDirection(0, -1);
+        else if (d === "down") Game.queueDirection(0, 1);
+        else if (d === "left") Game.queueDirection(-1, 0);
+        else if (d === "right") Game.queueDirection(1, 0);
+        else if (d === "pause") Game.togglePause();
+      });
+    });
+
+    // Keyboard controls (ignored when typing inside search input)
+    window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+      const k = e.key.toLowerCase();
+      if (k === "escape" && arcadeShell.classList.contains("arcade-expanded")) {
+        setExpanded(false);
+        return;
+      }
+
+      if (["arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
+        if (Game.status === "playing" || Game.status === "countdown") {
+          e.preventDefault();
+        }
+      }
+
+      if (k === "arrowup" || k === "w") Game.queueDirection(0, -1);
+      else if (k === "arrowdown" || k === "s") Game.queueDirection(0, 1);
+      else if (k === "arrowleft" || k === "a") Game.queueDirection(-1, 0);
+      else if (k === "arrowright" || k === "d") Game.queueDirection(1, 0);
+      else if (k === "p") Game.togglePause();
+    });
+
+    // Quiz Bank search, reveal all, reset
+    document.getElementById("qb-search").addEventListener("input", (e) => {
+      SiteUI.searchQuery = e.target.value;
+      SiteUI.renderQBank();
+    });
+
+    document.getElementById("btn-qb-reveal-all").addEventListener("click", (e) => {
+      SFX.click();
+      SiteUI.revealAll = !SiteUI.revealAll;
+      // Clear manual per-card reveal/hidden overrides so global toggle feels instant
+      Object.keys(SiteUI.checked).forEach(k => {
+        if (SiteUI.checked[k] === "reveal" || SiteUI.checked[k] === "hidden") {
+          delete SiteUI.checked[k];
+        }
+      });
+      e.currentTarget.textContent = SiteUI.revealAll ? "HIDE ALL" : "REVEAL ALL";
+      SiteUI.renderQBank();
+    });
+
+    document.getElementById("btn-qb-reset").addEventListener("click", () => {
+      SFX.click();
+      SiteUI.checked = {};
+      SiteUI.revealAll = false;
+      document.getElementById("btn-qb-reveal-all").textContent = "REVEAL ALL";
+      SiteUI.renderQBank();
+    });
+
+    // Custom confirm modal for resetting session stats
+    const confirmModal = document.getElementById("modal-confirm");
+    document.getElementById("btn-reset-stats").addEventListener("click", () => {
+      SFX.click();
+      confirmModal.classList.remove("hidden");
+    });
+    document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+      SFX.click();
+      confirmModal.classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-yes").addEventListener("click", () => {
+      SFX.click();
+      Stats.resetAll();
+      SiteUI.checked = {};
+      SiteUI.renderQBank();
+      confirmModal.classList.add("hidden");
+    });
+
+    // Responsive canvas resize
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => Game.resizeCanvas(), 60);
+    });
+
+    // Boot cleanly on window load
+    if (document.readyState === "complete") {
+      Game.init();
+      SiteUI.init();
+    } else {
+      window.addEventListener("load", () => {
+        Game.init();
+        SiteUI.init();
+      });
+    }
+  </script>
+</body>
+</html>
